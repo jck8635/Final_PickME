@@ -47,3 +47,13 @@ coverage/
 .claude/
 /batch_embed_test.py
 admin-local.properties
+
+
+# Test reports
+/test-results/
+playwright-report/
+test-results/
+playwright/.auth/
+.pytest_cache/
+.coverage
+htmlcov/
