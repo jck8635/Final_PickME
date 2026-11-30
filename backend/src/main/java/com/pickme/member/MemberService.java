@@ -54,6 +54,7 @@ public class MemberService {
         String nickname = nickname(rawNickname);
         String password = password(rawPassword);
 
+        if (email.endsWith("@social.invalid")) throw ApiException.badRequest("사용할 수 없는 이메일입니다.");
         if (users.findByEmailIgnoreCase(email).isPresent()) {
             throw ApiException.conflict("이미 가입된 이메일입니다.");
         }
@@ -82,6 +83,29 @@ public class MemberService {
         }
 
         return user;
+    }
+
+    @Transactional
+    public User socialLogin(String provider, String providerId, String rawEmail, String rawNickname) {
+        if (provider == null || !java.util.Set.of("google", "kakao", "naver").contains(provider)
+                || providerId == null || providerId.isBlank() || providerId.length() > 100 || "null".equals(providerId)) {
+            throw ApiException.badRequest("소셜 계정 정보가 올바르지 않습니다.");
+        }
+        var existing = users.findByProviderAndProviderId(provider, providerId);
+        if (existing.isPresent()) return existing.get();
+        // Never link accounts solely by email. Keep existing email NOT NULL/UNIQUE schema.
+        String candidate = null;
+        try { candidate = email(rawEmail); } catch (ApiException ignored) { }
+        if (candidate == null || candidate.endsWith("@social.invalid") || users.findByEmailIgnoreCase(candidate).isPresent()) {
+            candidate = java.util.UUID.randomUUID() + "@social.invalid";
+        }
+        String display;
+        try { display = nickname(rawNickname); } catch (ApiException ignored) { display = "소셜회원"; }
+        if (users.existsByNickname(display)) display = "소셜회원_" + java.util.UUID.randomUUID();
+        User user = new User(candidate, display, passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
+        user.setProvider(provider);
+        user.setProviderId(providerId);
+        return users.saveAndFlush(user);
     }
 
     @Transactional(readOnly = true)

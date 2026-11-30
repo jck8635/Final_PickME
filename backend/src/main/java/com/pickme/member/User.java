@@ -16,7 +16,7 @@ import lombok.Setter;
  * 기존 DB 를 그대로 쓰기 위해 테이블/컬럼 이름을 바꾸지 않았습니다.
  */
 @Entity
-@Table(name = "\"user\"")
+@Table(name = "\"user\"", uniqueConstraints = @jakarta.persistence.UniqueConstraint(name = "uq_user_provider_provider_id", columnNames = {"provider", "provider_id"}))
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -34,6 +34,15 @@ public class User {
 
     @Column(nullable = false, unique = true, length = 80)
     private String nickname;
+
+    // 구글 카카오 구분
+    @Column(length = 20)
+    private String provider;
+
+    // 고유번호 같은 사람인지 구별하는데 씀.
+    @Column(name = "provider_id", length =100)
+    private String providerId;
+
 
     public User(String email, String nickname, String passwordHash) {
         this.email = email;

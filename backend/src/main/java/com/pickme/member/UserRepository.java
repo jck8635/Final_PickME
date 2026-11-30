@@ -10,6 +10,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     @Query("select u from User u where lower(u.email) = :email")
     Optional<User> findByEmailIgnoreCase(@Param("email") String lowerEmail);
+    Optional<User> findByProviderAndProviderId(String provider, String providerId);
 
     boolean existsByNickname(String nickname);
 
