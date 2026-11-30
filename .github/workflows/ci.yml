@@ -29,7 +29,7 @@ jobs:
     env:
       SPRING_PROFILES_ACTIVE: test
       TEST_REDIS_URL: redis://localhost:6379/15
-      JWT_SECRET: ci-only-test-secret-not-for-production-1234567890
+      JWT_SECRET: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
 
     defaults:
       run:
