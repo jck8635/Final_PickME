@@ -21,28 +21,91 @@ public class MemberService {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final UserProfileService userProfileService;
 
-    public MemberService(UserRepository users, PasswordEncoder passwordEncoder) {
+    public MemberService(
+            UserRepository users,
+            PasswordEncoder passwordEncoder,
+            UserProfileService userProfileService) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
+        this.userProfileService = userProfileService;
     }
 
     @Transactional
-    public User register(String rawEmail, String rawNickname, String rawPassword) {
+    public User register(
+            String rawEmail,
+            String rawNickname,
+            String rawPassword) {
+        return register(
+                rawEmail,
+                rawNickname,
+                rawPassword,
+                null);
+    }
+
+    @Transactional
+    public User register(
+            String rawEmail,
+            String rawNickname,
+            String rawPassword,
+            UserProfileService.ProfileUpdateRequest profile) {
         String email = email(rawEmail);
         String nickname = nickname(rawNickname);
         String password = password(rawPassword);
+
+        if (email.endsWith("@social.invalid")) throw ApiException.badRequest("사용할 수 없는 이메일입니다.");
         if (users.findByEmailIgnoreCase(email).isPresent()) {
             throw ApiException.conflict("이미 가입된 이메일입니다.");
         }
+
         if (users.existsByNickname(nickname)) {
             throw ApiException.conflict("이미 사용 중인 닉네임입니다.");
         }
+
+        User user;
+
         try {
-            return users.saveAndFlush(new User(email, nickname, passwordEncoder.encode(password)));
+            user = users.saveAndFlush(
+                    new User(
+                            email,
+                            nickname,
+                            passwordEncoder.encode(password)));
         } catch (DataIntegrityViolationException e) {
-            throw ApiException.conflict("이미 사용 중인 회원 정보입니다. 이메일과 닉네임을 확인해주세요.");
+            throw ApiException.conflict(
+                    "이미 사용 중인 회원 정보입니다. 이메일과 닉네임을 확인해주세요.");
         }
+
+        if (profile != null) {
+            userProfileService.updateProfile(
+                    user.getId(),
+                    profile);
+        }
+
+        return user;
+    }
+
+    @Transactional
+    public User socialLogin(String provider, String providerId, String rawEmail, String rawNickname) {
+        if (provider == null || !java.util.Set.of("google", "kakao", "naver").contains(provider)
+                || providerId == null || providerId.isBlank() || providerId.length() > 100 || "null".equals(providerId)) {
+            throw ApiException.badRequest("소셜 계정 정보가 올바르지 않습니다.");
+        }
+        var existing = users.findByProviderAndProviderId(provider, providerId);
+        if (existing.isPresent()) return existing.get();
+        // Never link accounts solely by email. Keep existing email NOT NULL/UNIQUE schema.
+        String candidate = null;
+        try { candidate = email(rawEmail); } catch (ApiException ignored) { }
+        if (candidate == null || candidate.endsWith("@social.invalid") || users.findByEmailIgnoreCase(candidate).isPresent()) {
+            candidate = java.util.UUID.randomUUID() + "@social.invalid";
+        }
+        String display;
+        try { display = nickname(rawNickname); } catch (ApiException ignored) { display = "소셜회원"; }
+        if (users.existsByNickname(display)) display = "소셜회원_" + java.util.UUID.randomUUID();
+        User user = new User(candidate, display, passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
+        user.setProvider(provider);
+        user.setProviderId(providerId);
+        return users.saveAndFlush(user);
     }
 
     @Transactional(readOnly = true)
