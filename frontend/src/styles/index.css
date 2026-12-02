@@ -39,3 +39,105 @@
     margin: 0 0 16px;
   }
 }
+
+/* Responsive refinements: presentation only; existing desktop styles retained. */
+@media (max-width: 900px) {
+  #root > header > nav { gap: 10px 16px; }
+  .criteria-row { flex-wrap: wrap; }
+  .criteria-row > span:first-child { flex: 1 0 100%; white-space: normal; overflow-wrap: anywhere; }
+  .adm-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .adm-page-heading, .adm-topbar, .adm-toolbar, .adm-pagination { flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
+  #root > header > nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; padding: 8px 12px; }
+  #root > header > nav > .brand { grid-column: 1 / -1; margin: 0; text-align: center; }
+  #root > header > nav > :not(.brand) { min-width: 0; text-align: center; overflow-wrap: anywhere; }
+  #root > header > nav > a:not(.brand) { display: grid; place-items: center; min-height: 40px; font-size: 14px; }
+  #root > header > nav > form > button { width: 100%; min-height: 40px; }
+  #root > main:not(:has(.chat-page)) { margin: 20px auto; padding-inline: 12px; min-width: 0; }
+  #root > main > * { min-width: 0; }
+  #root > main :is(input:not([type=radio]):not([type=checkbox]), textarea, select), .adm-login input { max-width: 100%; font-size: 16px; }
+  #root > main :is(h1,h2,h3,p,legend) { overflow-wrap: anywhere; }
+  .alert-stack .alert > span { min-width: 0; overflow-wrap: anywhere; }
+  .alert-stack .alert-close { flex-shrink: 0; }
+  .pm-page .pm-card { padding: 20px 16px; }
+  .pm-page .pm-feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pm-page .pm-feature { min-width: 0; overflow-wrap: anywhere; }
+  .container:has(#decision-form) :is(.panel,.card-body) { padding: 16px; min-width: 0; }
+  .container:has(#decision-form) fieldset { min-width: 0; padding: 12px; }
+  .container:has(#decision-form) .step-title { font-size: 20px; }
+  .container:has(#decision-form) .option-card { padding: 12px; }
+  .option-card .row > div { flex: 1 1 100%; min-width: 0; }
+  .criteria-row { padding: 12px; gap: 4px 10px; font-size: 16px; }
+  .criteria-row > span:first-child { font-size: 16px; }
+  .criteria-row .imp-label { flex-basis: 100%; font-size: 14px; }
+  .criteria-row .weight-label { font-size: 15px; margin: 0; min-height: 40px; }
+  .criteria-row input[type=radio] { margin: 0 4px 0 0; }
+  .add-criteria-row { flex-wrap: wrap; }
+  .add-criteria-row input[type=text] { flex: 1 1 100%; }
+  .add-criteria-row .btn-restyle { width: 100%; }
+  .container:has(#decision-form) .text-center .btn-primary { max-width: 100%; white-space: normal; font-size: 16px; }
+  /* Avoid clipping the chat composer when the navigation wraps or the viewport is short. */
+  .chat-page { height: auto; max-height: none; min-height: 0; }
+  .chat-page > .chat-panel { min-height: 360px; height: clamp(360px, 65vh, 650px); height: clamp(360px, 65dvh, 650px); }
+  .chat-page .chat-header-actions { flex-wrap: wrap; }
+  .chat-page .chat-message-column { min-width: 0; }
+  .chat-page .decision-banner { max-height: 35%; overflow-y: auto; }
+  .chat-page #user-input { font-size: 16px; }
+  .community-page .community-tabs { flex-wrap: wrap; }
+  .community-page .community-tabs button { flex: 1 1 auto; min-height: 40px; white-space: normal; }
+  .community-page .community-filter > * { min-width: 0; max-width: 100%; }
+  .post-owner-actions, .comment-owner-actions, .post-actions, .comment-meta, .post-meta { flex-wrap: wrap; }
+  .inline-edit, .owner-edit-form { min-width: 0; max-width: 100%; }
+  .community-page .vote-option { min-width: 0; overflow-wrap: anywhere; }
+  dialog.post-dialog, .adm-dialog { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+  .adm-dialog { padding: 16px; }
+  .adm-dialog-actions { flex-wrap: wrap; }
+  .adm-stats { grid-template-columns: 1fr; }
+  .adm-sidebar nav button { min-height: 40px; }
+  .adm-table-wrap { max-width: 100%; overflow-x: auto; }
+  .adm-toolbar form { min-width: 0; flex: 1 1 100%; }
+  .adm-account { min-width: 0; overflow-wrap: anywhere; }
+  .adm-login-intro p { display: block; }
+  .pickme-pagination, .pickme-page-numbers { flex-wrap: wrap; justify-content: center; gap: 6px; }
+  /* History uses Tailwind utility classes; scope overrides to its existing root. */
+  #root > main > .max-w-4xl.space-y-6 { padding: 16px 0; }
+  #root > main > .max-w-4xl.space-y-6 :is(.flex,.grid) > * { min-width: 0; }
+  #root > main > .max-w-4xl.space-y-6 .min-w-40 { flex-basis: 100%; min-width: 0; }
+  #root > main > .max-w-4xl.space-y-6 .flex.justify-between { flex-wrap: wrap; gap: 8px; }
+  #root > main > .max-w-4xl.space-y-6 .p-12 { padding: 24px 12px; }
+  [role=dialog][aria-labelledby=modalTitle] { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-wrap: anywhere; }
+  [role=dialog][aria-labelledby=modalTitle] > .sticky { padding: 12px; flex-wrap: wrap; gap: 8px; }
+  [role=dialog][aria-labelledby=modalTitle] > .p-6 { padding: 12px; }
+  [role=dialog][aria-labelledby=modalTitle] > .sticky > .flex { flex-wrap: wrap; }
+}
+
+@media (max-width: 380px) {
+  .pm-page .pm-feature-grid { grid-template-columns: minmax(0,1fr); }
+  .pm-page .pm-hero { padding: 20px 14px; }
+  .pm-page .pm-choice-art { max-width: 100%; }
+  .community-page .community-heading { padding: 16px; }
+  .adm-content { padding-inline: 12px; }
+}
+
+
+/* Signup-only optional profile accordion. Native details preserves mounted inputs. */
+.pm-page .pm-signup-extra { margin-top: 24px; min-width: 0; border: 1px solid var(--pm-line); border-radius: 12px; background: #fff; }
+.pm-page .pm-signup-extra-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 14px; cursor: pointer; list-style: none; background: #f5f7fc; border-radius: 11px; }
+.pm-page .pm-signup-extra-summary::-webkit-details-marker { display: none; }
+.pm-page .pm-signup-extra-summary:focus-visible { outline: 3px solid #91abff; outline-offset: 3px; }
+.pm-page .pm-signup-extra-heading { min-width: 0; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.pm-page .pm-signup-extra-optional { display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 12px; background: #eaf0ff; color: var(--pm-blue); font-size: 11px; }
+.pm-page .pm-signup-extra-caption { display: block; margin-top: 4px; color: var(--pm-muted); font-size: 12px; font-weight: 400; }
+.pm-page .pm-signup-extra-arrow { width: 9px; height: 9px; flex: 0 0 9px; border-right: 2px solid var(--pm-blue); border-bottom: 2px solid var(--pm-blue); transform: rotate(45deg); margin-right: 3px; }
+.pm-page .pm-signup-extra[open] > .pm-signup-extra-summary { border-bottom: 1px solid var(--pm-line); border-radius: 11px 11px 0 0; }
+.pm-page .pm-signup-extra[open] .pm-signup-extra-arrow { transform: rotate(225deg); }
+.pm-page .pm-signup-extra-fields { padding: 0 14px 16px; min-width: 0; }
+.pm-page .pm-signup-extra-fields :is(select, textarea) { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #d7dfed; border-radius: 10px; background: #fcfdff; color: var(--pm-ink); font: inherit; }
+.pm-page .pm-signup-extra-fields textarea { resize: vertical; }
+.pm-page .pm-signup-extra-help { margin: 8px 0 0; font-size: 11px; line-height: 1.7; color: var(--pm-muted); }
+@media (max-width: 640px) {
+  .pm-page .pm-signup-extra-summary { padding: 12px; }
+  .pm-page .pm-signup-extra-fields { padding: 0 12px 12px; }
+}
