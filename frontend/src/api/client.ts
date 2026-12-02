@@ -1,3 +1,6 @@
+// 클라이언트 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import axios, { AxiosError } from 'axios'
 
 // 모든 요청은 /api 로 시작 -> vite proxy -> Spring Boot
@@ -16,18 +19,21 @@ let generation = 0
 const raw = axios.create({ baseURL: '/api', withCredentials: true,
   xsrfCookieName: 'XSRF-TOKEN', xsrfHeaderName: 'X-XSRF-TOKEN' })
 
+// session Id 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function sessionId(token: string | null): string | null {
   if (!token) return null
   try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sid ?? null }
   catch { return null }
 }
 
+// clear 토큰 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function clearToken() {
   generation++
   accessToken = null
   window.dispatchEvent(new Event('pickme-auth-cleared'))
 }
 
+// restore 토큰 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function restoreToken(): Promise<boolean> {
   if (pending) return pending
   const epoch = generation
@@ -51,6 +57,7 @@ export function restoreToken(): Promise<boolean> {
   return pending
 }
 
+// ensure 토큰 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export async function ensureToken() {
   return accessToken !== null || restoreToken()
 }
@@ -89,6 +96,7 @@ api.interceptors.response.use(res => {
 })
 
 /** 서버의 {"message": "..."} 또는 네트워크 오류를 화면용 문장으로 바꿉니다. */
+// 오류 Message 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function errorMessage(error: unknown, fallback = '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'): string {
   if (error instanceof AxiosError) {
     const data = error.response?.data as { message?: unknown } | undefined
@@ -99,6 +107,7 @@ export function errorMessage(error: unknown, fallback = '요청을 처리하지 
   return fallback
 }
 
+// 여부 확인 Unauthorized 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function isUnauthorized(error: unknown): boolean {
   return error instanceof AxiosError && error.response?.status === 401
 }

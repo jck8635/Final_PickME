@@ -1,3 +1,4 @@
+// 커뮤니티 좋아요 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.community;
 
 import java.time.Instant;
@@ -52,6 +53,7 @@ public class CommunityLike {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    // 커뮤니티 좋아요 처리 메서드. 선언된 매개변수: Post post, User user.
     public CommunityLike(Post post, User user) {
         this.post = post;
         this.user = user;

@@ -1,3 +1,6 @@
+// 소셜 인증 컨트롤러 — HTTP 요청을 받아 입력과 인증 정보를 서비스에 전달하고 응답을 반환한다. HTTP 계층과 업무 로직을 분리하기 위한 구조다.
+// Redis는 메모리 기반 데이터 저장소로 빠른 조회가 필요한 상태 관리에 활용된다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.member;
 
 import java.io.IOException;
@@ -26,18 +29,23 @@ public class SocialAuthController {
     @Value("${pickme.oauth.naver.client-secret:}") private String naverClientSecret;
     @Value("${pickme.frontend-url:http://localhost:5173}") private String frontendUrl;
     @Value("${pickme.cookie-secure:false}") private boolean secure;
+    // 소셜 인증 컨트롤러 처리 메서드. 선언된 매개변수: MemberService members, TokenService tokens, StringRedisTemplate redis.
     public SocialAuthController(MemberService members, TokenService tokens, StringRedisTemplate redis) {
         this.members = members; this.tokens = tokens; this.redis = redis;
     }
+    // 클라이언트 Id 처리 메서드. 선언된 매개변수: String provider.
     private String clientId(String provider) {
         return switch (provider) { case "google" -> googleClientId; case "kakao" -> kakaoClientId; case "naver" -> naverClientId; default -> ""; };
     }
+    // redirect Uri 처리 메서드. 선언된 매개변수: String provider.
     private String redirectUri(String provider) { return frontendUrl + "/api/auth/oauth/" + provider + "/callback"; }
+    // state Cookie 처리 메서드. 선언된 매개변수: HttpServletResponse response, String value, long seconds.
     private void stateCookie(HttpServletResponse response, String value, long seconds) {
         response.addHeader(HttpHeaders.SET_COOKIE, ResponseCookie.from("PICKME_OAUTH_STATE", value)
                 .httpOnly(true).secure(secure).sameSite("Lax").path("/api/auth/oauth").maxAge(seconds).build().toString());
     }
     @GetMapping("/{provider}")
+    // start 처리 메서드. 선언된 매개변수: @PathVariable("provider".
     public void start(@PathVariable("provider") String provider, HttpServletResponse response) throws IOException {
         String id = clientId(provider);
         if (id.isBlank()) { response.sendRedirect(frontendUrl + "/login?error=oauth"); return; }
@@ -56,6 +64,7 @@ public class SocialAuthController {
         response.sendRedirect(uri.build().encode().toUriString());
     }
     @GetMapping("/{provider}/callback")
+    // callback 처리 메서드. 선언된 매개변수: @PathVariable("provider".
     public void callback(@PathVariable("provider") String provider,
             @RequestParam(name="code", required=false) String code,
             @RequestParam(name="state", required=false) String state,
@@ -81,6 +90,7 @@ public class SocialAuthController {
     private record SocialUser(String providerId, String email, String nickname) {}
 
     // 구글/카카오에 code를 보내 access token을 받고, 그 token으로 사용자 정보를 가져옵니다.
+    // 조회 요청 소셜 사용자 처리 메서드. 선언된 매개변수: String provider, String code, String redirectUri, String state.
     private SocialUser fetchSocialUser(String provider, String code, String redirectUri, String state) {
         boolean google = "google".equals(provider);
         boolean naver = "naver".equals(provider);

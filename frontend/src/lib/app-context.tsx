@@ -1,3 +1,8 @@
+// 애플리케이션 공유 상태 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
+// useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import {
   createContext,
   useCallback,
@@ -33,6 +38,7 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
+// 인증 Provider 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUserState] = useState<Member | null>(null);
   const [admin, setAdminState] = useState<AdminSession | null>(null);
@@ -108,6 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+// use 인증 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function useAuth(): AuthState {
   const context = useContext(AuthContext);
 
@@ -135,6 +142,7 @@ type FlashState = {
 
 const FlashContext = createContext<FlashState | null>(null);
 
+// Flash Provider 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function FlashProvider({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<Flash[]>([]);
   const nextId = useRef(1);
@@ -168,6 +176,7 @@ export function FlashProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// use Flash 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function useFlash(): FlashState {
   const context = useContext(FlashContext);
 

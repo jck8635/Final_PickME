@@ -1,3 +1,6 @@
+// 고민 기록 Api 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
+// MockMvc는 실제 외부 서버 없이 Spring MVC 요청 처리 경로를 검증한다.
 package com.pickme.history;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -82,6 +85,7 @@ class HistoryApiTest {
                 "unused"));
     }
 
+    // as 처리 메서드. 선언된 매개변수: User user.
     private RequestPostProcessor as(User user) {
         return authentication(
                 UsernamePasswordAuthenticationToken.authenticated(
@@ -109,11 +113,13 @@ class HistoryApiTest {
         return decisions.saveAndFlush(decision);
     }
 
+    // body 처리 메서드. 선언된 매개변수: MvcResult result.
     private JsonNode body(MvcResult result) throws Exception {
         return mapper.readTree(
                 result.getResponse().getContentAsString());
     }
 
+    // 화면 처리 메서드.
     private JsonNode page(
             int number,
             int size,

@@ -1,3 +1,4 @@
+// playwright — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({

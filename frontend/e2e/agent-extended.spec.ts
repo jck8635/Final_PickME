@@ -1,3 +1,6 @@
+// 에이전트 확장 — Playwright 테스트 시나리오로 브라우저 또는 HTTP API 동작을 검증한다.
+// expect는 실제 값 또는 UI 상태가 기대 조건을 만족하는지 검증한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import {test,expect} from '@playwright/test';
 import {session,unique,decisionData} from './extended-support';
 import {randomUUID} from 'node:crypto';

@@ -1,3 +1,5 @@
+// 애플리케이션 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router";
@@ -17,6 +19,7 @@ import LoginPage from "./pages/LoginPage";
 import MyPage from "./pages/MyPage";
 import SignupPage from "./pages/SignupPage";
 
+// 필수 조건 확인 인증 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const { flash } = useFlash();
@@ -42,6 +45,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return children;
 }
 
+// Not Found 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function NotFound() {
   return (
     <section className="hero">
@@ -53,6 +57,7 @@ function NotFound() {
   );
 }
 
+// 애플리케이션 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function App() {
   return (
     <Routes>

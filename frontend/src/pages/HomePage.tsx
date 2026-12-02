@@ -1,7 +1,9 @@
+// Home 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 import { Link } from 'react-router'
 import { useAuth } from '../lib/app-context'
 
 /** 기존 templates/index.html */
+// Home 화면 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function HomePage() {
   const { user } = useAuth()
 
@@ -82,6 +84,7 @@ export default function HomePage() {
   )
 }
 
+// Feature 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function Feature(props: { no: string; to: string; tag: string; title: string; link: string; children: string }) {
   return (
     <Link className="pm-feature" to={props.to}>

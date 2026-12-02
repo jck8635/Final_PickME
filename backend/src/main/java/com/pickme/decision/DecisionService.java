@@ -1,3 +1,6 @@
+// 결정 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.decision;
 
 import java.util.ArrayList;
@@ -40,6 +43,7 @@ public class DecisionService {
     private final ObjectMapper objectMapper;
     private final HistoryEmbeddingService historyEmbeddingService;
 
+    // 결정 서비스 처리 메서드. 선언된 매개변수: AiClient aiClient, DecisionRepository decisions, UserRepository users,.
     public DecisionService(AiClient aiClient, DecisionRepository decisions, UserRepository users,
             ObjectMapper objectMapper, HistoryEmbeddingService historyEmbeddingService) {
         this.aiClient = aiClient;
@@ -63,6 +67,7 @@ public class DecisionService {
     }
 
     public record ConsultResponse(String result, Integer decisionId, List<String> questions) {
+        // Consult 응답 처리 메서드. 선언된 매개변수: String result, Integer decisionId.
         public ConsultResponse(String result, Integer decisionId) { this(result, decisionId, List.of()); }
     }
 
@@ -73,6 +78,7 @@ public class DecisionService {
             List<AiClient.DecisionOption> options, String criteria) {
     }
 
+    // consult 처리 메서드.
     public ConsultResponse consult(
             ConsultRequest req,
             Integer userId,
@@ -84,6 +90,7 @@ public class DecisionService {
     }
 
     @Transactional
+    // 저장 Manual 처리 메서드. 선언된 매개변수: Integer userId, ConsultRequest req, String result.
     public Integer saveManual(Integer userId, ConsultRequest req, String result) {
         if (userId == null) {
             return null;
@@ -95,11 +102,13 @@ public class DecisionService {
         return save(userId, p, result);
     }
 
+    // restyle 처리 메서드. 선언된 매개변수: ConsultRequest req, ProfileResponse profile.
     public String restyle(ConsultRequest req, ProfileResponse profile) {
         return aiClient.consult(toAiRequest(prepare(req), profile));
     }
 
     // ai 서버에서 역질문 요청
+    // questions 처리 메서드. 선언된 매개변수: ConsultRequest req.
     public List<String> questions(ConsultRequest req) {
         // 기존 상담 입력 정리 ,내용 비어있으면 400
         Prepared p = prepare(req);
@@ -108,6 +117,7 @@ public class DecisionService {
     }
 
     @Transactional(readOnly = true)
+    // popular 처리 메서드.
     public List<PopularItem> popular() {
         return decisions.popularTitles(PageRequest.of(0, 5)).stream()
                 .map(row -> new PopularItem((String) row[0], ((Number) row[1]).longValue()))
@@ -115,6 +125,7 @@ public class DecisionService {
     }
 
     /** AI 호출(수 초)이 트랜잭션 밖에서 끝난 뒤 저장만 짧게 합니다. */
+    // 저장 처리 메서드. 선언된 매개변수: Integer userId, Prepared p, String result.
     private Integer save(Integer userId, Prepared p, String result) {
         var user = users.findById(userId).orElse(null);
         if (user == null) {
@@ -138,6 +149,7 @@ public class DecisionService {
         // 기록이 DB에 커밋된 이후에만 별도 트랜잭션으로 임베딩을 생성합니다.
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
+            // after Commit 처리 메서드.
             public void afterCommit() {
                 try {
                     historyEmbeddingService.generate(decisionId, userId);
@@ -208,14 +220,17 @@ public class DecisionService {
                 p.options(), p.criteria(), aiprofile);
     }
 
+    // non Null 처리 메서드. 선언된 매개변수: List<T> list.
     private static <T> List<T> nonNull(List<T> list) {
         return list == null ? List.of() : list;
     }
 
+    // strip 처리 메서드. 선언된 매개변수: String s.
     private static String strip(String s) {
         return s == null ? "" : s.strip();
     }
 
+    // truncate 처리 메서드. 선언된 매개변수: String s, int max.
     private static String truncate(String s, int max) {
         return s.length() <= max ? s : s.substring(0, max);
     }

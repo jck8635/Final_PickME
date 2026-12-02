@@ -1,7 +1,11 @@
+// 결정 — Playwright 테스트 시나리오로 브라우저 또는 HTTP API 동작을 검증한다.
+// expect는 실제 값 또는 UI 상태가 기대 조건을 만족하는지 검증한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
 import { test, expect } from "@playwright/test";
 import { login, response } from "./support";
 
 // Markdown 문법 및 공백 정규화
+// normalize Text 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function normalizeText(text: string): string {
   return (
     text

@@ -1,3 +1,7 @@
+/* index — 화면 표현 규칙을 정의한다. CSS를 분리하면 업무 처리 로직을 변경하지 않고 배치와 시각적 표현을 관리할 수 있다. */
+/* 미디어 쿼리는 화면 너비 등의 조건에 따라 CSS 규칙을 적용한다. */
+/* CSS Grid 열 정의는 카드 등의 가로 배치를 제어한다. */
+/* flex-wrap은 공간 부족 시 요소를 다음 줄로 이동할 수 있게 한다. */
 @layer theme, base, legacy, components, utilities;
 
 @import 'tailwindcss';

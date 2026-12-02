@@ -1,3 +1,4 @@
+# configure 관리자 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 from pathlib import Path
 from getpass import getpass
 import hashlib

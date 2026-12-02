@@ -1,3 +1,4 @@
+// 게시글 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.community;
 
 import java.time.Instant;
@@ -62,6 +63,7 @@ public class Post {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    // 게시글 처리 메서드. 선언된 매개변수: User author, String title, String content, String category.
     public Post(User author, String title, String content, String category) {
         this.author = author;
         this.title = title;
@@ -81,6 +83,7 @@ public class Post {
     }
 
     /** 투표/공감/댓글 변화도 새 소식으로 보이도록 갱신 시각을 올립니다. */
+    // touch 처리 메서드.
     public void touch() {
         updatedAt = Instant.now();
     }

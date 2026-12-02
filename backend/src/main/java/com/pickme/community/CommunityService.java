@@ -1,3 +1,5 @@
+// 커뮤니티 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
 package com.pickme.community;
 
 import java.time.Instant;
@@ -25,6 +27,7 @@ public class CommunityService {
     private final UserRepository users;
     private final CommunityModeration moderation;
 
+    // 커뮤니티 서비스 처리 메서드.
     public CommunityService(
             PostRepository posts,
             PostOptionRepository options,
@@ -72,6 +75,7 @@ public class CommunityService {
     }
 
     @Transactional(readOnly = true)
+    // 피드 처리 메서드. 선언된 매개변수: String category, String query, Integer userId, String scope, int page.
     public Feed feed(String category, String query, Integer userId, String scope, int page) {
         if (page < 1 || page > Integer.MAX_VALUE / PAGE_SIZE) {
             throw ApiException.badRequest("올바르지 않은 페이지입니다.");
@@ -113,10 +117,12 @@ public class CommunityService {
     }
 
     @Transactional(readOnly = true)
+    // 상세 처리 메서드. 선언된 매개변수: Integer postId, Integer userId.
     public PostView detail(Integer postId, Integer userId) {
         return postViews(List.of(post(postId)), userId, true).getFirst();
     }
 
+    // 게시글 Views 처리 메서드. 선언된 매개변수: List<Post> found, Integer userId, boolean includeComments.
     private List<PostView> postViews(List<Post> found, Integer userId, boolean includeComments) {
         List<Integer> ids = found.stream().map(Post::getId).toList();
 
@@ -216,6 +222,7 @@ public class CommunityService {
     }
 
     @Transactional(readOnly = true)
+    // latest 갱신 처리 메서드.
     public String latestUpdate() {
         Instant latest = posts.latestUpdate();
         return latest == null ? "" : latest.toString();
@@ -225,6 +232,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 생성 게시글 처리 메서드.
     public WriteResult createPost(
             Integer userId,
             String rawTitle,
@@ -265,6 +273,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 수정 게시글 처리 메서드.
     public String editPost(
             Integer userId,
             Integer postId,
@@ -293,11 +302,13 @@ public class CommunityService {
     }
 
     @Transactional
+    // 삭제 게시글 처리 메서드. 선언된 매개변수: Integer userId, Integer postId.
     public void deletePost(Integer userId, Integer postId) {
         posts.delete(ownPost(userId, postId));
     }
 
     @Transactional
+    // 투표 처리 메서드. 선언된 매개변수: Integer userId, Integer postId, Integer optionId.
     public void vote(Integer userId, Integer postId, Integer optionId) {
         Post post = post(postId);
 
@@ -314,6 +325,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 취소 투표 처리 메서드. 선언된 매개변수: Integer userId, Integer postId.
     public String cancelVote(Integer userId, Integer postId) {
         Post post = post(postId);
         var vote = votes.findByPostIdAndUserId(postId, userId);
@@ -329,6 +341,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 상태 전환 좋아요 처리 메서드. 선언된 매개변수: Integer userId, Integer postId.
     public boolean toggleLike(Integer userId, Integer postId) {
         Post post = post(postId);
         var like = likes.findByPostIdAndUserId(postId, userId);
@@ -345,6 +358,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 추가 댓글 처리 메서드.
     public String addComment(
             Integer userId,
             Integer postId,
@@ -361,6 +375,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 수정 댓글 처리 메서드.
     public String editComment(
             Integer userId,
             Integer postId,
@@ -377,6 +392,7 @@ public class CommunityService {
     }
 
     @Transactional
+    // 삭제 댓글 처리 메서드.
     public void deleteComment(
             Integer userId,
             Integer postId,
@@ -389,6 +405,7 @@ public class CommunityService {
         post.touch();
     }
 
+    // 댓글 Content 처리 메서드. 선언된 매개변수: String raw.
     private static String commentContent(String raw) {
         String content = strip(raw);
 
@@ -400,11 +417,13 @@ public class CommunityService {
         return content;
     }
 
+    // 게시글 처리 메서드. 선언된 매개변수: Integer postId.
     private Post post(Integer postId) {
         return posts.findById(postId)
                 .orElseThrow(() -> ApiException.notFound("게시글을 찾을 수 없습니다."));
     }
 
+    // 소유권 확인 게시글 처리 메서드. 선언된 매개변수: Integer userId, Integer postId.
     private Post ownPost(Integer userId, Integer postId) {
         Post post = post(postId);
 
@@ -416,6 +435,7 @@ public class CommunityService {
         return post;
     }
 
+    // 소유권 확인 댓글 처리 메서드.
     private Comment ownComment(
             Integer userId,
             Integer postId,
@@ -433,10 +453,12 @@ public class CommunityService {
         return comment;
     }
 
+    // 사용자 처리 메서드. 선언된 매개변수: Integer userId.
     private User user(Integer userId) {
         return users.getReferenceById(userId);
     }
 
+    // 순위 계산 처리 메서드. 선언된 매개변수: List<Object[]> rows.
     private static List<RankItem> rank(List<Object[]> rows) {
         return rows.stream()
                 .map(row -> new RankItem(
@@ -446,6 +468,7 @@ public class CommunityService {
                 .toList();
     }
 
+    // strip 처리 메서드. 선언된 매개변수: String value.
     private static String strip(String value) {
         return value == null ? "" : value.strip();
     }

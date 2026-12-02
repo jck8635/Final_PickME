@@ -1,3 +1,6 @@
+# ai — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+# FastAPI APIRouter는 관련 HTTP 경로를 묶어 애플리케이션에 등록한다.
+# try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 """AI 상담 / 결정 도우미 API. Spring Boot 만 호출합니다.
 
 오류 응답은 {"detail": "<사용자에게 보여줄 메시지>"} 형식입니다.
@@ -24,6 +27,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["ai"])
 
 
+# 상담 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest) -> ChatResponse:
     is_valid, error_message = ChatService.validate_input(req.message)
@@ -46,6 +50,7 @@ def chat(req: ChatRequest) -> ChatResponse:
     )
 
 
+# consult 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/decision/consult", response_model=DecisionResponse)
 def consult(req: DecisionRequest) -> DecisionResponse:
     content = req.content.strip()
@@ -70,6 +75,7 @@ def consult(req: DecisionRequest) -> DecisionResponse:
 
 
 # 역질문API
+# ask questions 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/decision/questions")
 def ask_questions(req: DecisionRequest) -> dict:
     # 고민내용 비어있으면 400 오류
@@ -91,6 +97,7 @@ def ask_questions(req: DecisionRequest) -> dict:
     return {"questions": questions}
 
 
+# 에이전트 계획 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/decision/plan")
 def agent_plan(req: AgentPlanning):
     try:
@@ -98,6 +105,7 @@ def agent_plan(req: AgentPlanning):
     except ConsultationError as error:
         raise HTTPException(status_code=503, detail=str(error)) from None
 
+# 에이전트 평가 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/decision/evaluate", response_model=DecisionResponse)
 def agent_evaluate(req: AgentEvaluation):
     r = req.request

@@ -1,3 +1,6 @@
+// 고민 기록 통계 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
 package com.pickme.history;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -14,6 +17,7 @@ public class HistoryStatsService {
 
     private final JdbcTemplate jdbc;
 
+    // 고민 기록 통계 서비스 처리 메서드. 선언된 매개변수: JdbcTemplate jdbc.
     public HistoryStatsService(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
@@ -43,6 +47,7 @@ public class HistoryStatsService {
     }
 
     @Transactional(readOnly = true)
+    // 조회 통계 처리 메서드. 선언된 매개변수: Integer userId.
     public StatsResponse getStats(Integer userId) {
 
         // 전체 고민 수, 회고 작성 수, 평균 만족도, 회고 작성률
@@ -154,6 +159,7 @@ public class HistoryStatsService {
 
     // PostgreSQL numeric 타입을 Java Double 타입으로 안전하게 변환
     // 만족도 데이터가 없는 경우 null 유지
+    // nullable Double 처리 메서드.
     private static Double nullableDouble(
             ResultSet rs,
             String column) throws SQLException {

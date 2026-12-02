@@ -1,3 +1,6 @@
+// 대화 저장소 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
 package com.pickme.chat;
 
 import java.util.UUID;
@@ -17,6 +20,7 @@ public class ConversationStore {
     private final boolean enabled;
     private final int retentionDays;
 
+    // 대화 저장소 처리 메서드. 선언된 매개변수: JdbcTemplate jdbc, ObjectMapper json,.
     public ConversationStore(JdbcTemplate jdbc, ObjectMapper json,
             @Value("${pickme.conversation.enabled:false}") boolean enabled,
             @Value("${pickme.conversation.retention-days:30}") int retentionDays) {
@@ -28,6 +32,7 @@ public class ConversationStore {
     }
 
     @Transactional
+    // begin 처리 메서드. 선언된 매개변수: Integer userId, UUID requestedId, String title, String tone,.
     public UUID begin(Integer userId, UUID requestedId, String title, String tone,
             String content, String source, Object context) {
         if (!enabled || userId == null) return null;
@@ -43,11 +48,13 @@ public class ConversationStore {
     }
 
     @Transactional
+    // finish 처리 메서드. 선언된 매개변수: Integer userId, UUID id, String content, String source, Object context.
     public void finish(Integer userId, UUID id, String content, String source, Object context) {
         if (!enabled || userId == null || id == null) return;
         appendLocked(userId, id, "assistant", content, source, context);
     }
 
+    // append Locked 처리 메서드. 선언된 매개변수: Integer userId, UUID id, String role, String content,.
     private void appendLocked(Integer userId, UUID id, String role, String content,
             String source, Object context) {
         var rows = jdbc.queryForList("""

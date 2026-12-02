@@ -1,3 +1,4 @@
+// 고민 기록 컨트롤러 — HTTP 요청을 받아 입력과 인증 정보를 서비스에 전달하고 응답을 반환한다. HTTP 계층과 업무 로직을 분리하기 위한 구조다.
 package com.pickme.history;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class HistoryController {
 
     private final HistoryService historyService;
 
+    // 고민 기록 컨트롤러 처리 메서드. 선언된 매개변수: HistoryService historyService.
     public HistoryController(HistoryService historyService) {
         this.historyService = historyService;
     }
@@ -35,6 +37,7 @@ public class HistoryController {
      * 기존 배열 응답을 유지하는 API.
      */
     @GetMapping
+    // 목록 처리 메서드.
     public List<HistoryService.HistoryItem> list(
             @RequestParam(name = "q", defaultValue = "") String q,
             @RequestParam(name = "category", defaultValue = "전체")
@@ -57,6 +60,7 @@ public class HistoryController {
      * 예: GET /api/history/page?page=0&size=10
      */
     @GetMapping("/page")
+    // 화면 처리 메서드.
     public HistoryService.HistoryPage page(
             @RequestParam(name = "q", defaultValue = "") String q,
             @RequestParam(name = "category", defaultValue = "전체")
@@ -79,11 +83,13 @@ public class HistoryController {
     }
 
     @GetMapping("/{id}")
+    // 상세 처리 메서드. 선언된 매개변수: @PathVariable("id".
     public HistoryService.HistoryItem detail(@PathVariable("id") Integer id) {
         return historyService.detail(id, LoginUser.requireId());
     }
 
     @PostMapping("/{id}/bookmark")
+    // 상태 전환 Bookmark 처리 메서드.
     public Map<String, Boolean> toggleBookmark(
             @PathVariable("id") Integer id) {
 
@@ -93,6 +99,7 @@ public class HistoryController {
     }
 
     @PutMapping("/{id}/retrospective")
+    // 갱신 Retrospective 처리 메서드.
     public HistoryService.HistoryItem updateRetrospective(
             @PathVariable("id") Integer id,
             @RequestBody RetrospectiveRequest req) {
@@ -106,6 +113,7 @@ public class HistoryController {
     }
 
     @DeleteMapping("/{id}")
+    // 삭제 처리 메서드.
     public Map<String, Boolean> delete(
             @PathVariable("id") Integer id) {
 
@@ -114,6 +122,7 @@ public class HistoryController {
     }
 
     @DeleteMapping
+    // clear 처리 메서드.
     public Map<String, Integer> clear() {
         return Map.of(
                 "deleted",

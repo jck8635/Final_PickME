@@ -1,3 +1,4 @@
+// 게시글 선택지 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.community;
 
 import org.hibernate.annotations.OnDelete;
@@ -37,6 +38,7 @@ public class PostOption {
     @Column(nullable = false, length = 120)
     private String name;
 
+    // 게시글 선택지 처리 메서드. 선언된 매개변수: Post post, String name.
     public PostOption(Post post, String name) {
         this.post = post;
         this.name = name;

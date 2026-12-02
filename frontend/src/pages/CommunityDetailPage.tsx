@@ -1,3 +1,9 @@
+// 커뮤니티 상세 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
+// useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
+// useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
+// useNavigate는 React Router에서 코드로 화면 경로를 변경한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { isAxiosError } from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -11,12 +17,14 @@ import { formatDate, formatShort } from "../lib/format";
 import { CATEGORIES, useCommunityAction } from "./community-actions";
 import type { Run } from "./community-actions";
 
+// 커뮤니티 상세 화면 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function CommunityDetailPage() {
   const { postId } = useParams();
 
   return <CommunityDetail key={postId} postId={postId ?? ""} />;
 }
 
+// 커뮤니티 상세 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function CommunityDetail({ postId }: { postId: string }) {
   const { user } = useAuth();
   const { search } = useLocation();
@@ -110,6 +118,7 @@ function CommunityDetail({ postId }: { postId: string }) {
   );
 }
 
+// 게시글 Card 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function PostCard({
   post,
   loggedIn,
@@ -406,6 +415,7 @@ function PostCard({
   );
 }
 
+// 수정 게시글 입력 폼 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function EditPostForm({ post, run }: { post: PostView; run: Run }) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
 
@@ -501,6 +511,7 @@ function EditPostForm({ post, run }: { post: PostView; run: Run }) {
   );
 }
 
+// 댓글 Item 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function CommentItem({
   postId,
   comment,

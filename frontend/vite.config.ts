@@ -1,3 +1,4 @@
+// vite — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'

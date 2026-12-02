@@ -1,3 +1,6 @@
+// 사용자 프로필 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
 
 package com.pickme.member;
 
@@ -14,6 +17,7 @@ public class UserProfileService {
 
     private final JdbcTemplate jdbc;
 
+    // 사용자 프로필 서비스 처리 메서드. 선언된 매개변수: JdbcTemplate jdbc.
     public UserProfileService(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
@@ -29,6 +33,7 @@ public class UserProfileService {
             String bio) {
     }
 
+    // 조회 프로필 처리 메서드. 선언된 매개변수: Integer userId.
     public ProfileResponse getProfile(Integer userId) {
         String sql = """
                 SELECT user_id, birth_year, region, occupation,
@@ -84,6 +89,7 @@ public class UserProfileService {
     }
 
     @Transactional
+    // 갱신 프로필 처리 메서드.
     public ProfileResponse updateProfile(
             Integer userId,
             ProfileUpdateRequest req) {
@@ -169,6 +175,7 @@ public class UserProfileService {
         return getProfile(userId);
     }
 
+    // 검증 프로필 처리 메서드. 선언된 매개변수: ProfileUpdateRequest req.
     private void validateProfile(ProfileUpdateRequest req) {
         validateProfile(req);
 
@@ -189,6 +196,7 @@ public class UserProfileService {
         validateList(req.dislikedFoods(), "싫어하는 음식");
     }
 
+    // 검증 Text 처리 메서드.
     private void validateText(
             String value,
             int maxLength,
@@ -200,6 +208,7 @@ public class UserProfileService {
         }
     }
 
+    // 검증 목록 처리 메서드.
     private void validateList(
             List<String> values,
             String fieldName) {

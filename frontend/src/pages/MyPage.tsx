@@ -1,3 +1,7 @@
+// My 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
+// useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router";
@@ -7,6 +11,7 @@ import { useAuth, useFlash } from "../lib/app-context";
 import UserProfileForm from "../components/UserProfileForm";
 
 /** 기존 templates/member/mypage.html (RequireAuth 안에서만 렌더링) */
+// My 화면 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function MyPage() {
   const { user, setUser } = useAuth();
   const { flash } = useFlash();

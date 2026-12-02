@@ -1,3 +1,4 @@
+// 이전 형식 호환 비밀번호 Encoder 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
 package com.pickme.member;
 
 import static org.assertj.core.api.Assertions.assertThat;

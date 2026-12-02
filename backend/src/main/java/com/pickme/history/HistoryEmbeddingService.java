@@ -1,3 +1,8 @@
+// 고민 기록 임베딩 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
+// pgvector의 벡터 거리 연산을 이용해 의미가 비슷한 기록을 찾는다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 
 package com.pickme.history;
 
@@ -22,6 +27,7 @@ public class HistoryEmbeddingService {
     private final AiClient aiClient;
     private final JdbcTemplate jdbcTemplate;
 
+    // 고민 기록 임베딩 서비스 처리 메서드.
     public HistoryEmbeddingService(
             DecisionRepository decisions,
             AiClient aiClient,
@@ -40,6 +46,7 @@ public class HistoryEmbeddingService {
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
+    // 생성 처리 메서드.
     public EmbeddingResult generate(
             Integer decisionId,
             Integer userId) {
@@ -97,6 +104,7 @@ public class HistoryEmbeddingService {
                 "saved");
     }
 
+    // 구성 Text 처리 메서드. 선언된 매개변수: Decision decision.
     private static String buildText(Decision decision) {
         String title = decision.getTitle() == null
                 ? ""
@@ -144,6 +152,7 @@ public class HistoryEmbeddingService {
         return result;
     }
 
+    // 변환 Vector 처리 메서드. 선언된 매개변수: List<Double> values.
     private static String toVector(List<Double> values) {
         StringBuilder builder = new StringBuilder("[");
         for (int i = 0; i < values.size(); i++) {
@@ -162,6 +171,7 @@ public class HistoryEmbeddingService {
         return builder.append("]").toString();
     }
 
+    // sha256 처리 메서드. 선언된 매개변수: String text.
     private static String sha256(String text) {
         try {
             byte[] hash = MessageDigest

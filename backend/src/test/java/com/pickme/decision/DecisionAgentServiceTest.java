@@ -1,3 +1,5 @@
+// 결정 에이전트 서비스 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// Mockito는 의존 객체의 동작을 대체해 대상 로직을 독립적으로 검증하는 데 사용한다.
 package com.pickme.decision;
 
 import com.pickme.ai.AiClient;
@@ -22,6 +24,7 @@ class DecisionAgentServiceTest {
     private final AiClient.DecisionRequest request = DecisionService.toAiRequest(prepared, null);
 
     @BeforeEach void setup() { when(decisions.prepare(req)).thenReturn(prepared); }
+    // 계획 처리 메서드. 선언된 매개변수: List<String> tools, List<String> missing.
     private AiClient.AgentPlan plan(List<String> tools, List<String> missing) {
         var p = new AiClient.AgentPlan("분석", tools, missing);
         when(ai.plan(request)).thenReturn(p);

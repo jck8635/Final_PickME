@@ -1,3 +1,4 @@
+// 로그인 사용자 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.member;
 
 import java.io.Serializable;
@@ -12,6 +13,7 @@ import com.pickme.common.ApiException;
 public record LoginUser(Integer id) implements Serializable {
 
     /** 로그인하지 않았으면 null */
+    // current Id Or Null 처리 메서드.
     public static Integer currentIdOrNull() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth != null && auth.getPrincipal() instanceof LoginUser user) {
@@ -21,6 +23,7 @@ public record LoginUser(Integer id) implements Serializable {
     }
 
     /** 로그인하지 않았으면 401 */
+    // 필수 조건 확인 Id 처리 메서드.
     public static Integer requireId() {
         Integer id = currentIdOrNull();
         if (id == null) {

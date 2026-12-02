@@ -1,3 +1,4 @@
+// 댓글 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.community;
 
 import java.time.Instant;
@@ -59,6 +60,7 @@ public class Comment {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    // 댓글 처리 메서드. 선언된 매개변수: Post post, User author, String content.
     public Comment(Post post, User author, String content) {
         this.post = post;
         this.author = author;

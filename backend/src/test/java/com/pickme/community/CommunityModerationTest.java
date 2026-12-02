@@ -1,3 +1,5 @@
+// 커뮤니티 유해 콘텐츠 검사 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.community;
 
 import static org.assertj.core.api.Assertions.assertThat;

@@ -1,3 +1,4 @@
+# 임베딩 서비스 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 """Gemini 임베딩 생성 서비스."""
 
 from google.genai import types
@@ -8,6 +9,7 @@ EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIMENSION = 768
 
 
+# 생성 임베딩 처리 단위. 입력: text. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def create_embedding(text: str) -> list[float]:
     """입력 문장을 768차원 임베딩으로 변환한다."""
     content = text.strip()
@@ -37,6 +39,7 @@ def create_embedding(text: str) -> list[float]:
     return list(values)
 
 
+# 생성 query 임베딩 처리 단위. 입력: text. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def create_query_embedding(text: str) -> list[float]:
     import os
 

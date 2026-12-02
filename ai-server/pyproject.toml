@@ -1,3 +1,5 @@
+# pyproject — 실행 환경과 도구의 설정을 선언한다. 환경별 설정을 코드와 분리하기 위한 방식이다.
+# pytest는 테스트 함수와 검증문을 실행하여 예상 결과와 실제 결과를 비교한다.
 [tool.ruff]
 line-length = 100
 target-version = "py313"

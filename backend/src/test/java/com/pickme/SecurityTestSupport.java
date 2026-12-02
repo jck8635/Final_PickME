@@ -1,3 +1,7 @@
+// 보안 테스트 지원 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// MockMvc는 실제 외부 서버 없이 Spring MVC 요청 처리 경로를 검증한다.
+// Redis는 메모리 기반 데이터 저장소로 빠른 조회가 필요한 상태 관리에 활용된다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme;
 
 import com.pickme.member.User;

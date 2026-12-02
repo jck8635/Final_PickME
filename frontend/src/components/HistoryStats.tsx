@@ -1,3 +1,8 @@
+// 고민 기록 통계 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
+// useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
+// flex-wrap은 공간 부족 시 요소를 다음 줄로 이동할 수 있게 한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { useEffect, useState } from "react";
 import { api, errorMessage } from "../api/client";
 
@@ -8,6 +13,7 @@ type Stats = {
 };
 const colors = ["#2563eb", "#0d9488", "#d97706", "#7c3aed", "#db2777", "#64748b", "#0891b2", "#65a30d"];
 
+// 고민 기록 통계 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function HistoryStats({ refreshKey }: { refreshKey: number }) {
   const [data, setData] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);

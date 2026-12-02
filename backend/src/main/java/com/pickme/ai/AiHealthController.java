@@ -1,3 +1,5 @@
+// Ai 상태 확인 컨트롤러 — HTTP 요청을 받아 입력과 인증 정보를 서비스에 전달하고 응답을 반환한다. HTTP 계층과 업무 로직을 분리하기 위한 구조다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.ai;
 
 import java.util.Map;
@@ -15,11 +17,13 @@ public class AiHealthController {
 
     private final RestClient aiRestClient;
 
+    // Ai 상태 확인 컨트롤러 처리 메서드. 선언된 매개변수: RestClient aiRestClient.
     public AiHealthController(RestClient aiRestClient) {
         this.aiRestClient = aiRestClient;
     }
 
     @GetMapping("/health")
+    // 상태 확인 처리 메서드.
     public Map<String, String> health() {
         try {
             aiRestClient.get().uri("/health").retrieve().toBodilessEntity();

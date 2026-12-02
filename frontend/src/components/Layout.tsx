@@ -1,3 +1,8 @@
+// 레이아웃 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
+// useNavigate는 React Router에서 코드로 화면 경로를 변경한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { useEffect } from "react";
 
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
@@ -8,6 +13,7 @@ import { useAuth, useFlash } from "../lib/app-context";
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? "nav-active" : undefined;
 
+// 레이아웃 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function Layout() {
   const { user, admin, loading, setUser, setAdmin } = useAuth();
 

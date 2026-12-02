@@ -1,3 +1,6 @@
+// 보안 설정 — 프레임워크 구성과 객체 연결을 정의한다. 설정을 업무 코드와 분리하기 위한 구조다.
+// JWT는 서명 검증을 통해 토큰의 무결성을 확인하는 인증 방식이다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.config;
 
 import java.io.IOException;

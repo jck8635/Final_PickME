@@ -1,3 +1,6 @@
+// 관리자 컨트롤러 — HTTP 요청을 받아 입력과 인증 정보를 서비스에 전달하고 응답을 반환한다. HTTP 계층과 업무 로직을 분리하기 위한 구조다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
 package com.pickme.community;
 
 import java.time.Instant;
@@ -22,6 +25,7 @@ public class AdminController {
     private final PostOptionRepository options;
     private final ReportService reports;
 
+    // 관리자 컨트롤러 처리 메서드.
     public AdminController(
             JdbcTemplate db,
             UserRepository users,
@@ -79,6 +83,7 @@ public class AdminController {
     }
 
     @GetMapping("/overview")
+    // overview 처리 메서드.
     public Map<String, Long> overview() {
         return Map.of(
                 "members",
@@ -96,6 +101,7 @@ public class AdminController {
     }
 
     @GetMapping("/members")
+    // members 처리 메서드.
     public Page<MemberRow> members(
             @RequestParam(
                     name = "q",
@@ -141,6 +147,7 @@ public class AdminController {
 
     @DeleteMapping("/members/{id}")
     @Transactional
+    // 삭제 회원 처리 메서드.
     public Map<String, String> deleteMember(
             @PathVariable("id") Integer id) {
 
@@ -158,6 +165,7 @@ public class AdminController {
     }
 
     @GetMapping("/posts")
+    // posts 처리 메서드.
     public Page<PostRow> posts(
             @RequestParam(
                     name = "q",
@@ -205,6 +213,7 @@ public class AdminController {
 
     @GetMapping("/posts/{id}")
     @Transactional(readOnly = true)
+    // 상세 처리 메서드.
     public Detail detail(
             @PathVariable("id") Integer id) {
 
@@ -227,6 +236,7 @@ public class AdminController {
     }
 
     @DeleteMapping("/posts/{id}")
+    // 삭제 게시글 처리 메서드.
     public Map<String, String> deletePost(
             @PathVariable("id") Integer id) {
 
@@ -238,6 +248,7 @@ public class AdminController {
     }
 
     @GetMapping("/reports")
+    // reports 처리 메서드.
     public Page<ReportRow> reports(
             @RequestParam(
                     name = "q",
@@ -301,6 +312,7 @@ public class AdminController {
     }
 
     @PatchMapping("/reports/{id}/reject")
+    // reject 처리 메서드.
     public Map<String, String> reject(
             @PathVariable("id") Integer id) {
 
@@ -309,16 +321,19 @@ public class AdminController {
         return Map.of("message", "신고를 기각했습니다.");
     }
 
+    // count 처리 메서드. 선언된 매개변수: String sql, Object... args.
     private long count(String sql, Object... args) {
         return db.queryForObject(sql, Long.class, args);
     }
 
+    // 확인 화면 처리 메서드. 선언된 매개변수: int page.
     private void checkPage(int page) {
         if (page < 0 || page > 100000) {
             throw ApiException.badRequest("페이지를 확인해주세요.");
         }
     }
 
+    // pattern 처리 메서드. 선언된 매개변수: String q.
     private String pattern(String q) {
         String text = q == null
                 ? ""

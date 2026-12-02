@@ -1,3 +1,4 @@
+// 진입점 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";

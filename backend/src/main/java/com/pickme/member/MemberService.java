@@ -1,3 +1,6 @@
+// 회원 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.member;
 
 import java.util.Locale;
@@ -23,6 +26,7 @@ public class MemberService {
     private final PasswordEncoder passwordEncoder;
     private final UserProfileService userProfileService;
 
+    // 회원 서비스 처리 메서드.
     public MemberService(
             UserRepository users,
             PasswordEncoder passwordEncoder,
@@ -33,6 +37,7 @@ public class MemberService {
     }
 
     @Transactional
+    // 등록 처리 메서드.
     public User register(
             String rawEmail,
             String rawNickname,
@@ -45,6 +50,7 @@ public class MemberService {
     }
 
     @Transactional
+    // 등록 처리 메서드.
     public User register(
             String rawEmail,
             String rawNickname,
@@ -86,6 +92,7 @@ public class MemberService {
     }
 
     @Transactional
+    // 소셜 로그인 처리 메서드. 선언된 매개변수: String provider, String providerId, String rawEmail, String rawNickname.
     public User socialLogin(String provider, String providerId, String rawEmail, String rawNickname) {
         if (provider == null || !java.util.Set.of("google", "kakao", "naver").contains(provider)
                 || providerId == null || providerId.isBlank() || providerId.length() > 100 || "null".equals(providerId)) {
@@ -109,6 +116,7 @@ public class MemberService {
     }
 
     @Transactional(readOnly = true)
+    // authenticate 처리 메서드. 선언된 매개변수: String rawEmail, String password.
     public User authenticate(String rawEmail, String password) {
         String email = email(rawEmail);
         if (password == null || password.isEmpty()) {
@@ -122,12 +130,14 @@ public class MemberService {
     }
 
     @Transactional(readOnly = true)
+    // 조회 처리 메서드. 선언된 매개변수: Integer userId.
     public User get(Integer userId) {
         return users.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."));
     }
 
     @Transactional
+    // change Nickname 처리 메서드. 선언된 매개변수: Integer userId, String rawNickname.
     public User changeNickname(Integer userId, String rawNickname) {
         User user = get(userId);
         String nickname = nickname(rawNickname);
@@ -144,6 +154,7 @@ public class MemberService {
     }
 
     @Transactional
+    // change 비밀번호 처리 메서드. 선언된 매개변수: Integer userId, String current, String newPassword, String confirmation.
     public void changePassword(Integer userId, String current, String newPassword, String confirmation) {
         User user = get(userId);
         if (!matches(user, current)) {
@@ -159,6 +170,7 @@ public class MemberService {
         user.setPasswordHash(passwordEncoder.encode(validated));
     }
 
+    // matches 처리 메서드. 선언된 매개변수: User user, String password.
     private boolean matches(User user, String password) {
         if (password == null || password.isEmpty() || password.length() > MAX_PASSWORD) {
             return false;

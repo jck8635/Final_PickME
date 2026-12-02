@@ -1,3 +1,7 @@
+// Redis 장애 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// MockMvc는 실제 외부 서버 없이 Spring MVC 요청 처리 경로를 검증한다.
+// Mockito는 의존 객체의 동작을 대체해 대상 로직을 독립적으로 검증하는 데 사용한다.
+// Redis는 메모리 기반 데이터 저장소로 빠른 조회가 필요한 상태 관리에 활용된다.
 package com.pickme;
 import com.pickme.member.TokenService;
 import org.junit.jupiter.api.Test;
@@ -19,6 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class RedisFailureTest {
     @Autowired MockMvc mvc;
     @MockitoBean TokenService tokens;
+    // 장애 처리 메서드.
     private RedisConnectionFailureException failure(){return new RedisConnectionFailureException("simulated Redis outage");}
     @Test void protectedMemberRequestFailsClosed() throws Exception {
         when(tokens.verify("test-token")).thenThrow(failure());

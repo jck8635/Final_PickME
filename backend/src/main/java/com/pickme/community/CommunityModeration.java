@@ -1,3 +1,5 @@
+// 커뮤니티 유해 콘텐츠 검사 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.community;
 
 import java.text.Normalizer;
@@ -92,6 +94,7 @@ public class CommunityModeration {
     private final String model;
     private final RestClient client;
 
+    // 커뮤니티 유해 콘텐츠 검사 처리 메서드.
     public CommunityModeration(
             ObjectMapper json,
             @Value("${COMMUNITY_MODERATION_PROVIDER:ollama}") String provider,
@@ -124,6 +127,7 @@ public class CommunityModeration {
         this.client = builder.build();
     }
 
+    // 확인 처리 메서드. 선언된 매개변수: Map<String, ?> input.
     public String check(Map<String, ?> input) {
         if ("off".equals(provider)) {
             return "";
@@ -188,6 +192,7 @@ public class CommunityModeration {
         throw blocked(label);
     }
 
+    // contains Profanity 처리 메서드. 선언된 매개변수: Object value.
     private static boolean containsProfanity(Object value) {
         if (value instanceof String text) {
             String normalized = Normalizer.normalize(text, Normalizer.Form.NFKC);
@@ -200,17 +205,20 @@ public class CommunityModeration {
         return false;
     }
 
+    // blocked 처리 메서드. 선언된 매개변수: String label.
     private static ApiException blocked(String label) {
         return new ApiException(HttpStatus.UNPROCESSABLE_CONTENT,
                 label + "에 해당하는 표현이 있어 게시할 수 없습니다. 내용을 수정해 주세요.");
     }
 
+    // invalid 응답 처리 메서드. 선언된 매개변수: String detail.
     private ApiException invalidResponse(String detail) {
         LOG.warn("Community moderation returned an invalid response ({} / {}): {}",
                 provider, model, detail);
         return unavailable();
     }
 
+    // unavailable 처리 메서드.
     private static ApiException unavailable() {
         return new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                 "지금은 게시 전 검사를 완료할 수 없습니다. 잠시 후 다시 시도해 주세요.");
