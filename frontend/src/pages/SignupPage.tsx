@@ -185,92 +185,98 @@ export default function SignupPage() {
             공백만 사용하지 않고 8자 이상 입력해주세요.
           </p>
 
-          <div style={{ marginTop: "24px" }}>
-            <h2>추가 프로필 정보</h2>
-            <p className="pm-muted">
-              AI 맞춤형 추천에 활용할 정보입니다. 모든 항목은 선택 사항이며
-              나중에 마이페이지에서 수정할 수 있습니다.
-            </p>
-          </div>
+          <details className="pm-signup-extra">
+            <summary className="pm-signup-extra-summary">
+              <span className="pm-signup-extra-heading">
+                추가 프로필 정보 <span className="pm-signup-extra-optional">선택</span>
+                <span className="pm-signup-extra-caption">AI 맞춤형 추천을 위한 정보</span>
+              </span>
+              <span className="pm-signup-extra-arrow" aria-hidden="true" />
+            </summary>
+            <div className="pm-signup-extra-fields">
+              <label htmlFor="signup-birth-year">출생연도</label>
+              <input
+                id="signup-birth-year"
+                type="number"
+                min={1900}
+                max={new Date().getFullYear()}
+                placeholder="예: 2000"
+                value={birthYear}
+                onChange={(e) => setBirthYear(e.target.value)}
+              />
 
-          <label htmlFor="signup-birth-year">출생연도</label>
-          <input
-            id="signup-birth-year"
-            type="number"
-            min={1900}
-            max={new Date().getFullYear()}
-            placeholder="예: 2000"
-            value={birthYear}
-            onChange={(e) => setBirthYear(e.target.value)}
-          />
+              <label htmlFor="signup-region">거주 지역</label>
+              <select
+                id="signup-region"
+                value={region}
+                onChange={(e) => setRegion(e.target.value)}
+              >
+                <option value="">선택 안 함</option>
+                {REGIONS.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
 
-          <label htmlFor="signup-region">거주 지역</label>
-          <select
-            id="signup-region"
-            value={region}
-            onChange={(e) => setRegion(e.target.value)}
-          >
-            <option value="">선택 안 함</option>
-            {REGIONS.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+              <label htmlFor="signup-occupation">직업</label>
+              <input
+                id="signup-occupation"
+                maxLength={100}
+                placeholder="예: 대학생, 직장인, 취업 준비생"
+                value={occupation}
+                onChange={(e) => setOccupation(e.target.value)}
+              />
 
-          <label htmlFor="signup-occupation">직업</label>
-          <input
-            id="signup-occupation"
-            maxLength={100}
-            placeholder="예: 대학생, 직장인, 취업 준비생"
-            value={occupation}
-            onChange={(e) => setOccupation(e.target.value)}
-          />
+              <label htmlFor="signup-mbti">MBTI</label>
+              <select
+                id="signup-mbti"
+                value={mbti}
+                onChange={(e) => setMbti(e.target.value)}
+              >
+                <option value="">선택 안 함</option>
+                {MBTI_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
 
-          <label htmlFor="signup-mbti">MBTI</label>
-          <select
-            id="signup-mbti"
-            value={mbti}
-            onChange={(e) => setMbti(e.target.value)}
-          >
-            <option value="">선택 안 함</option>
-            {MBTI_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+              <label htmlFor="signup-interests">관심사 / 취향</label>
+              <input
+                id="signup-interests"
+                maxLength={1000}
+                placeholder="예: 게임, 운동, 여행"
+                value={interests}
+                onChange={(e) => setInterests(e.target.value)}
+              />
+              <p className="pm-field-help">
+                여러 개 입력할 경우 쉼표(,)로 구분해주세요.
+              </p>
 
-          <label htmlFor="signup-interests">관심사 / 취향</label>
-          <input
-            id="signup-interests"
-            maxLength={1000}
-            placeholder="예: 게임, 운동, 여행"
-            value={interests}
-            onChange={(e) => setInterests(e.target.value)}
-          />
-          <p className="pm-field-help">
-            여러 개 입력할 경우 쉼표(,)로 구분해주세요.
+              <label htmlFor="signup-disliked-foods">싫어하는 음식</label>
+              <input
+                id="signup-disliked-foods"
+                maxLength={1000}
+                placeholder="예: 오이, 가지, 해산물"
+                value={dislikedFoods}
+                onChange={(e) => setDislikedFoods(e.target.value)}
+              />
+
+              <label htmlFor="signup-bio">추가 자기소개</label>
+              <textarea
+                id="signup-bio"
+                rows={4}
+                maxLength={2000}
+                placeholder="AI가 참고하면 좋을 나의 정보를 입력해주세요."
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+              />
+            </div>
+          </details>
+          <p className="pm-signup-extra-help">
+            모든 항목은 선택 사항이며 나중에 마이페이지에서 수정할 수 있습니다.
           </p>
-
-          <label htmlFor="signup-disliked-foods">싫어하는 음식</label>
-          <input
-            id="signup-disliked-foods"
-            maxLength={1000}
-            placeholder="예: 오이, 가지, 해산물"
-            value={dislikedFoods}
-            onChange={(e) => setDislikedFoods(e.target.value)}
-          />
-
-          <label htmlFor="signup-bio">추가 자기소개</label>
-          <textarea
-            id="signup-bio"
-            rows={4}
-            maxLength={2000}
-            placeholder="AI가 참고하면 좋을 나의 정보를 입력해주세요."
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-          />
 
           <button
             className="pm-button pm-button-full"
