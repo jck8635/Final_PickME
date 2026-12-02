@@ -1,3 +1,4 @@
+// 페이지 분할 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 type Props = {
   page: number;
   totalPages: number;
@@ -6,6 +7,7 @@ type Props = {
 };
 
 /** 화면에 표시하는 페이지 번호는 1부터 시작합니다. */
+// 페이지 분할 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function Pagination({
   page,
   totalPages,

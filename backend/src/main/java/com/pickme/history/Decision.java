@@ -1,3 +1,4 @@
+// 결정 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.history;
 
 import java.time.Instant;
@@ -80,6 +81,7 @@ public class Decision {
     @Column(name = "retrospective_note", length = 10000)
     private String retrospectiveNote;
 
+    // 결정 처리 메서드. 선언된 매개변수: User user, String title, String question, String category, String resultJson.
     public Decision(User user, String title, String question, String category, String resultJson) {
         this.user = user;
         this.title = title;

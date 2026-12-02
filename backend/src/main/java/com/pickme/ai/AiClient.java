@@ -1,3 +1,5 @@
+// Ai 클라이언트 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.ai;
 
 import java.util.List;
@@ -27,6 +29,7 @@ public class AiClient {
 
     private final RestClient aiRestClient;
 
+    // Ai 클라이언트 처리 메서드. 선언된 매개변수: RestClient aiRestClient.
     public AiClient(RestClient aiRestClient) {
         this.aiRestClient = aiRestClient;
     }
@@ -80,6 +83,7 @@ public class AiClient {
             List<Double> embedding) {
     }
 
+    // 생성 Query 임베딩 처리 메서드. 선언된 매개변수: String text.
     public QueryEmbeddingResponse createQueryEmbedding(String text) {
         QueryEmbeddingResponse response = post(
                 "/history/history/query-embedding",
@@ -96,6 +100,7 @@ public class AiClient {
         return response;
     }
 
+    // 생성 임베딩 처리 메서드. 선언된 매개변수: String text.
     public EmbeddingResponse createEmbedding(String text) {
         EmbeddingResponse response = post(
                 "/history/embedding",
@@ -113,18 +118,22 @@ public class AiClient {
         return response;
     }
 
+    // 상담 처리 메서드. 선언된 매개변수: String message, String tone.
     public ChatResult chat(String message, String tone) {
         return post("/chat", Map.of("message", message, "tone", tone), ChatResult.class);
     }
 
     public record AgentPlan(String summary, List<String> tools, List<String> missing) {}
+    // 계획 처리 메서드. 선언된 매개변수: DecisionRequest request.
     public AgentPlan plan(DecisionRequest request) {
         return post("/decision/plan", Map.of("request",request), AgentPlan.class);
     }
+    // 평가 처리 메서드. 선언된 매개변수: DecisionRequest request, AgentPlan plan, Map<String,Object> evidence.
     public String evaluate(DecisionRequest request, AgentPlan plan, Map<String,Object> evidence) {
         return post("/decision/evaluate", Map.of("request", request, "analysis", plan, "evidence", evidence), DecisionResult.class).result();
     }
 
+    // consult 처리 메서드. 선언된 매개변수: DecisionRequest request.
     public String consult(DecisionRequest request) {
         return post("/decision/consult", request, DecisionResult.class).result();
     }
@@ -133,10 +142,12 @@ public class AiClient {
     public record HistoryRanking(List<HistoryRank> ranking) {}
     public record HistorySummary(String summary) {}
 
+    // 순위 계산 고민 기록 처리 메서드. 선언된 매개변수: String text, List<?> candidates.
     public HistoryRanking rankHistory(String text, List<?> candidates) {
         return post("/history/rag/rank", Map.of("text", text, "candidates", candidates), HistoryRanking.class);
     }
 
+    // 요약 고민 기록 처리 메서드. 선언된 매개변수: String text, List<?> candidates.
     public HistorySummary summarizeHistory(String text, List<?> candidates) {
         return post("/history/rag/summary", Map.of("text", text, "candidates", candidates), HistorySummary.class);
     }
@@ -146,11 +157,13 @@ public class AiClient {
     public record QuestionResult(List<String> questions) {
     }
 
+    // questions 처리 메서드. 선언된 매개변수: DecisionRequest request.
     public List<String> questions(DecisionRequest request) {
         // 기존 post() 함수를 그대로 써서 연결 실패와 오류 처리도 같은 방식으로 합니다.
         return post("/decision/questions", request, QuestionResult.class).questions();
     }
 
+    // 게시글 처리 메서드. 선언된 매개변수: String uri, Object body, Class<T> type.
     private <T> T post(String uri, Object body, Class<T> type) {
         try {
             T result = aiRestClient.post()
@@ -179,6 +192,7 @@ public class AiClient {
         }
     }
 
+    // 상세 Of 처리 메서드. 선언된 매개변수: RestClientResponseException e.
     private static String detailOf(RestClientResponseException e) {
         try {
             ErrorBody body = e.getResponseBodyAs(ErrorBody.class);

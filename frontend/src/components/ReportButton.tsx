@@ -1,3 +1,8 @@
+// 신고 버튼 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
+// useNavigate는 React Router에서 코드로 화면 경로를 변경한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router";
@@ -10,6 +15,7 @@ type Props = {
   enabled: boolean;
 };
 
+// 신고 버튼 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function ReportButton({ postId, enabled }: Props) {
   const { user } = useAuth();
   const { flash } = useFlash();

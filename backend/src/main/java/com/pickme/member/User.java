@@ -1,3 +1,4 @@
+// 사용자 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.member;
 
 import jakarta.persistence.Column;
@@ -44,6 +45,7 @@ public class User {
     private String providerId;
 
 
+    // 사용자 처리 메서드. 선언된 매개변수: String email, String nickname, String passwordHash.
     public User(String email, String nickname, String passwordHash) {
         this.email = email;
         this.nickname = nickname;

@@ -1,8 +1,14 @@
+// 권한 — Playwright 테스트 시나리오로 브라우저 또는 HTTP API 동작을 검증한다.
+// fetch는 HTTP 요청을 보내며 응답 상태와 본문을 별도로 처리할 수 있다.
+// expect는 실제 값 또는 UI 상태가 기대 조건을 만족하는지 검증한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { test, expect, type Page } from "@playwright/test";
 import { session, unique, postData, decisionData } from "./extended-support";
 import { guard, env, response } from "./support";
 
 // 테스트 계정 B 로그인 및 API 요청 함수
+// session B 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 async function sessionB(page: Page) {
   guard();
 

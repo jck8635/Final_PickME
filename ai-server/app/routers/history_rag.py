@@ -1,3 +1,7 @@
+# 고민 기록 검색 증강 생성 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+# Pydantic BaseModel은 입력과 출력의 구조 및 타입을 검증한다.
+# FastAPI APIRouter는 관련 HTTP 경로를 묶어 애플리케이션에 등록한다.
+# try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import json
 
 from fastapi import APIRouter, HTTPException
@@ -10,6 +14,7 @@ from app.services.gemini import generate
 router = APIRouter(prefix="/history/rag", tags=["history-rag"])
 
 
+# Candidate 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class Candidate(BaseModel):
     decisionId: int
     title: str | None = None
@@ -19,24 +24,29 @@ class Candidate(BaseModel):
     satisfactionScore: int | None = None
 
 
+# 요청 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class Request(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
     candidates: list[Candidate] = Field(min_length=1, max_length=10)
 
 
+# 순위 계산 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class Rank(BaseModel):
     decisionId: int
     score: int = Field(ge=0, le=100)
 
 
+# Ranking 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class Ranking(BaseModel):
     ranking: list[Rank]
 
 
+# Summary 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class Summary(BaseModel):
     summary: str = Field(max_length=1500)
 
 
+# payload 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def payload(req: Request):
     records = []
     for candidate in req.candidates:
@@ -45,6 +55,7 @@ def payload(req: Request):
     return json.dumps({"query": req.text, "records": records}, ensure_ascii=False)
 
 
+# ask 처리 단위. 입력: req, instruction, schema. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def ask(req, instruction, schema):
     try:
         raw = generate(
@@ -63,6 +74,7 @@ def ask(req, instruction, schema):
         raise HTTPException(status_code=503, detail="AI 검색 분석을 사용할 수 없습니다.") from None
 
 
+# 순위 계산 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/rank", response_model=Ranking)
 def rank(req: Request):
     result = ask(
@@ -78,6 +90,7 @@ def rank(req: Request):
     return result
 
 
+# summary 처리 단위. 입력: req. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 @router.post("/summary", response_model=Summary)
 def summary(req: Request):
     if len(req.candidates) > 3:

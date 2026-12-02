@@ -1,3 +1,5 @@
+// 신고 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
 package com.pickme.community;
 
 import org.springframework.stereotype.Service;
@@ -16,6 +18,7 @@ public class ReportService {
     private final UserRepository users;
     private final AdminAccess admins;
 
+    // 신고 서비스 처리 메서드.
     public ReportService(
             PostReportRepository reports,
             PostRepository posts,
@@ -29,6 +32,7 @@ public class ReportService {
     }
 
     @Transactional
+    // 신고 처리 메서드. 선언된 매개변수: Integer postId, String rawReason.
     public void report(Integer postId, String rawReason) {
         Integer userId = LoginUser.requireId();
 
@@ -58,6 +62,7 @@ public class ReportService {
     }
 
     @Transactional
+    // reject 처리 메서드. 선언된 매개변수: Integer id.
     public void reject(Integer id) {
         requireAdmin();
 
@@ -67,6 +72,7 @@ public class ReportService {
     }
 
     @Transactional
+    // 삭제 게시글 처리 메서드. 선언된 매개변수: Integer id.
     public void deletePost(Integer id) {
         requireAdmin();
 
@@ -74,6 +80,7 @@ public class ReportService {
                 .orElseThrow(() -> ApiException.notFound("게시글을 찾을 수 없습니다.")));
     }
 
+    // 필수 조건 확인 관리자 처리 메서드.
     private void requireAdmin() {
         if (!AdminAccess.current()) {
             throw ApiException.forbidden("관리자 권한이 필요합니다.");

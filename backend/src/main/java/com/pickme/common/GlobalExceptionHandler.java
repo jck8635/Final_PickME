@@ -1,3 +1,5 @@
+// 공통 예외 Handler — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// Redis는 메모리 기반 데이터 저장소로 빠른 조회가 필요한 상태 관리에 활용된다.
 package com.pickme.common;
 
 import java.util.Map;
@@ -54,6 +56,7 @@ public class GlobalExceptionHandler {
         return body(HttpStatus.INTERNAL_SERVER_ERROR, "서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
     }
 
+    // body 처리 메서드. 선언된 매개변수: HttpStatus status, String message.
     private static ResponseEntity<Map<String, String>> body(HttpStatus status, String message) {
         return ResponseEntity.status(status).body(Map.of("message", message));
     }

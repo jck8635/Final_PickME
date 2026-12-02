@@ -1,3 +1,8 @@
+// 고민 기록 유사 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// RRF는 각 검색 순위에 1/(60+순위)를 부여해 서로 다른 점수 체계를 순위 기준으로 결합한다.
+// pgvector의 벡터 거리 연산을 이용해 의미가 비슷한 기록을 찾는다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.history;
 
 import com.pickme.ai.AiClient;
@@ -14,6 +19,7 @@ public class HistorySimilarService {
     private static final Logger log = LoggerFactory.getLogger(HistorySimilarService.class);
     private final AiClient aiClient;
     private final JdbcTemplate jdbcTemplate;
+    // 고민 기록 유사 서비스 처리 메서드. 선언된 매개변수: AiClient aiClient, JdbcTemplate jdbcTemplate.
     public HistorySimilarService(AiClient aiClient, JdbcTemplate jdbcTemplate) {
         this.aiClient = aiClient;
         this.jdbcTemplate = jdbcTemplate;
@@ -27,6 +33,7 @@ public class HistorySimilarService {
             String mode, String notice) {}
 
     private static final String FIELDS = "d.id, d.title, d.question, d.actual_choice, d.retrospective_note, d.satisfaction_score";
+    // 읽기 처리 메서드. 선언된 매개변수: java.sql.ResultSet rs, int n.
     private Candidate read(java.sql.ResultSet rs, int n) throws java.sql.SQLException {
         double sim = rs.getDouble("similarity");
         Double similarity = rs.wasNull() ? null : sim;
@@ -36,6 +43,7 @@ public class HistorySimilarService {
                 rs.getString("actual_choice"), rs.getString("retrospective_note"), satisfaction,
                 similarity, rs.getInt("keyword_hits"));
     }
+    // 검색 처리 메서드. 선언된 매개변수: Integer userId, String text.
     public SimilarResponse search(Integer userId, String text) {
         if (text == null || text.isBlank() || text.length() > 5000)
             throw ApiException.badRequest("검색어는 1~5000자로 입력해주세요.");
@@ -114,6 +122,7 @@ public class HistorySimilarService {
                     (notice==null?"":notice+" ")+"AI 관련성 평가를 사용할 수 없어 기본 검색 결과를 표시합니다.");
         }
     }
+    // 결과 처리 메서드. 선언된 매개변수: Candidate c,Integer relevance.
     private static SimilarDecision result(Candidate c,Integer relevance) {
         return new SimilarDecision(c.decisionId(),c.title(),c.actualChoice(),c.retrospectiveNote(),c.similarity(),relevance);
     }

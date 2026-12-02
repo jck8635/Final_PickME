@@ -1,3 +1,6 @@
+// 고민 기록 서비스 — 업무 처리 로직을 모아 호출 계층과 저장소 사이의 책임을 분리한다.
+// 트랜잭션 경계를 지정해 관련 DB 변경을 하나의 작업 단위로 관리한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.history;
 
 import java.time.Instant;
@@ -32,6 +35,7 @@ public class HistoryService {
     private final ObjectMapper objectMapper;
     private final HistoryEmbeddingService historyEmbeddingService;
 
+    // 고민 기록 서비스 처리 메서드.
     public HistoryService(
             DecisionRepository decisions,
             ObjectMapper objectMapper,
@@ -76,6 +80,7 @@ public class HistoryService {
      * 기존 호출 코드와의 호환성을 위해 유지합니다.
      */
     @Transactional(readOnly = true)
+    // 목록 처리 메서드.
     public List<HistoryItem> list(
             Integer userId,
             String query,
@@ -111,6 +116,7 @@ public class HistoryService {
      * page는 0부터 시작하며 size는 1~100만 허용합니다.
      */
     @Transactional(readOnly = true)
+    // 화면 처리 메서드.
     public HistoryPage page(
             Integer userId,
             String query,
@@ -161,6 +167,7 @@ public class HistoryService {
      * 생성 시각이 같아도 페이지 사이의 순서가 일정하도록
      * 마지막 정렬 조건에 id를 추가합니다.
      */
+    // 고민 기록 Sort 처리 메서드. 선언된 매개변수: String sortBy.
     private static Sort historySort(String sortBy) {
         return "oldest".equals(sortBy)
                 ? Sort.by(
@@ -173,11 +180,13 @@ public class HistoryService {
     }
 
     @Transactional(readOnly = true)
+    // 상세 처리 메서드. 선언된 매개변수: Integer id, Integer userId.
     public HistoryItem detail(Integer id, Integer userId) {
         return toItem(find(id, userId));
     }
 
     @Transactional
+    // 상태 전환 Bookmark 처리 메서드. 선언된 매개변수: Integer id, Integer userId.
     public boolean toggleBookmark(Integer id, Integer userId) {
         Decision d = find(id, userId);
         d.setBookmarked(!d.isBookmarked());
@@ -185,6 +194,7 @@ public class HistoryService {
     }
 
     @Transactional
+    // 갱신 Retrospective 처리 메서드.
     public HistoryItem updateRetrospective(
             Integer id,
             Integer userId,
@@ -205,6 +215,7 @@ public class HistoryService {
                 new TransactionSynchronization() {
 
                     @Override
+                    // after Commit 처리 메서드.
                     public void afterCommit() {
                         try {
                             historyEmbeddingService.generate(id, userId);
@@ -225,15 +236,18 @@ public class HistoryService {
     }
 
     @Transactional
+    // 삭제 처리 메서드. 선언된 매개변수: Integer id, Integer userId.
     public void delete(Integer id, Integer userId) {
         decisions.delete(find(id, userId));
     }
 
     @Transactional
+    // clear 처리 메서드. 선언된 매개변수: Integer userId.
     public int clear(Integer userId) {
         return decisions.deleteAllByUserId(userId);
     }
 
+    // 검색 처리 메서드. 선언된 매개변수: Integer id, Integer userId.
     private Decision find(Integer id, Integer userId) {
         return decisions.findByIdAndUserId(id, userId)
                 .orElseThrow(
@@ -264,6 +278,7 @@ public class HistoryService {
         return value;
     }
 
+    // 변환 Item 처리 메서드. 선언된 매개변수: Decision d.
     private HistoryItem toItem(Decision d) {
         List<OptionView> options = new ArrayList<>();
         List<String> categories = new ArrayList<>();
@@ -329,6 +344,7 @@ public class HistoryService {
         return objectMapper.writeValueAsString(value);
     }
 
+    // text Or Null 처리 메서드. 선언된 매개변수: JsonNode node, String field.
     private static String textOrNull(JsonNode node, String field) {
         JsonNode value = node.get(field);
         return value == null || value.isNull()
@@ -336,6 +352,7 @@ public class HistoryService {
                 : value.asString();
     }
 
+    // blank 변환 Null 처리 메서드. 선언된 매개변수: String value.
     private static String blankToNull(String value) {
         return value == null || value.isBlank()
                 ? null

@@ -1,3 +1,7 @@
+// Api 흐름 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// JdbcTemplate은 SQL 실행과 결과 매핑을 담당한다. 바인딩 매개변수는 입력값을 SQL 문자열과 분리한다.
+// MockMvc는 실제 외부 서버 없이 Spring MVC 요청 처리 경로를 검증한다.
+// Mockito는 의존 객체의 동작을 대체해 대상 로직을 독립적으로 검증하는 데 사용한다.
 package com.pickme;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -80,6 +84,7 @@ class ApiFlowTest {
 
     // ---------- helpers ----------
 
+    // 게시글 Json 처리 메서드. 선언된 매개변수: String url, Object body, String session.
     private MvcResult postJson(String url, Object body, String session) throws Exception {
         var req = post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(body));
@@ -89,6 +94,7 @@ class ApiFlowTest {
         return mvc.perform(req).andReturn();
     }
 
+    // 회원가입 And 로그인 처리 메서드. 선언된 매개변수: String email, String nickname.
     private String signupAndLogin(String email, String nickname) throws Exception {
         MvcResult signup = postJson("/api/auth/signup",
                 new Signup(email, nickname, "password123"), null);
@@ -96,12 +102,14 @@ class ApiFlowTest {
         return login(email, "password123");
     }
 
+    // 로그인 처리 메서드. 선언된 매개변수: String email, String password.
     private String login(String email, String password) throws Exception {
         MvcResult res = postJson("/api/auth/login", new Login(email, password), null);
         assertThat(res.getResponse().getStatus()).isEqualTo(200);
         return json(res).get("accessToken").asString();
     }
 
+    // json 처리 메서드. 선언된 매개변수: MvcResult res.
     private JsonNode json(MvcResult res) throws Exception {
         return objectMapper.readTree(res.getResponse().getContentAsString());
     }
@@ -136,6 +144,7 @@ class ApiFlowTest {
         mvc.perform(get("/api/auth/me")).andExpect(jsonPath("$.user").isEmpty());
     }
 
+    // 갱신 Cookie 처리 메서드. 선언된 매개변수: MvcResult result.
     private jakarta.servlet.http.Cookie refreshCookie(MvcResult result) {
         String header = result.getResponse().getHeaders("Set-Cookie").stream()
                 .filter(h -> h.startsWith("PICKME_REFRESH=")).findFirst().orElseThrow();

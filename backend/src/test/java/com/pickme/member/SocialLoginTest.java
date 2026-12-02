@@ -1,3 +1,5 @@
+// 소셜 로그인 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// Mockito는 의존 객체의 동작을 대체해 대상 로직을 독립적으로 검증하는 데 사용한다.
 package com.pickme.member;
 
 import java.util.Optional;

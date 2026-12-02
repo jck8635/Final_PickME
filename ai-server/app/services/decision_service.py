@@ -1,3 +1,6 @@
+# 결정 서비스 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+# Gemini 호출을 공통 함수로 위임해 모델 호출 처리를 분리한다.
+# try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 """결정 도우미 로직. 기존 pickme-flask 의 services/decision_service.py 를 옮긴 것."""
 
 import logging
@@ -33,10 +36,12 @@ STYLES = {
 }
 
 
+# Consultation 오류 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class ConsultationError(RuntimeError):
     """사용자에게 보여줄 수 있는 상담 실패 메시지."""
 
 
+# 조회 ai consultation 처리 단위. 입력: prompt. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def get_ai_consultation(prompt: str) -> str:
     if not gemini.has_api_key():
         raise ConsultationError("AI 서버에 GEMINI_API_KEY가 설정되지 않았습니다.")
@@ -57,6 +62,7 @@ def get_ai_consultation(prompt: str) -> str:
 
 
 # 역질문 프롬프트
+# 구성 question prompt 처리 단위. 입력: title, content, options, criteria. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def build_question_prompt(
     title: str,
     content: str,
@@ -132,6 +138,7 @@ def build_question_prompt(
 
 
 # AI ->답을 질문 목록
+# 조회 follow up questions 처리 단위. 입력: title, content, options, criteria. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def get_follow_up_questions(
     title: str,
     content: str,
@@ -156,6 +163,7 @@ def get_follow_up_questions(
     return questions[:3]
 
 
+# 구성 prompt 처리 단위. 입력: categories, style, title, content, conditions, options, criteria, user_profile. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def build_prompt(
     categories: list[str],
     style: str,

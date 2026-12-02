@@ -1,11 +1,17 @@
+// 반응형 — Playwright 테스트 시나리오로 브라우저 또는 HTTP API 동작을 검증한다.
+// expect는 실제 값 또는 UI 상태가 기대 조건을 만족하는지 검증한다.
+// 뷰포트 크기를 변경해 기기별 화면 배치를 재현한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
 import { test, expect, type Page } from '@playwright/test';
 
 // Read-only UI checks. Existing globalSetup requires a confirmed dev database.
+// no Overflow 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 async function noOverflow(page: Page) {
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth
   ), { message: '페이지 전체 가로 넘침 (px)' }).toBeLessThanOrEqual(1);
 }
+// open 회원가입 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 async function openSignup(page: Page) {
   await page.goto('/signup');
   await expect(page.locator('#signup-title')).toBeVisible();

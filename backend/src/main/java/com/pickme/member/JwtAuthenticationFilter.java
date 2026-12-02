@@ -1,3 +1,6 @@
+// Jwt Authentication 필터 — HTTP 요청 처리 과정에서 인증 또는 접근 조건을 검사한다. 여러 엔드포인트에 공통 검사를 적용하기 위한 방식이다.
+// JWT는 서명 검증을 통해 토큰의 무결성을 확인하는 인증 방식이다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.member;
 import java.io.IOException;
 import java.util.List;
@@ -10,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final TokenService tokens;
+    // Jwt Authentication 필터 처리 메서드. 선언된 매개변수: TokenService tokens.
     public JwtAuthenticationFilter(TokenService tokens){this.tokens=tokens;}
     @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain) throws ServletException,IOException {
         String path=req.getServletPath();

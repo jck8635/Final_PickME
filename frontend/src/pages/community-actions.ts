@@ -1,3 +1,7 @@
+// 커뮤니티 actions — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// useNavigate는 React Router에서 코드로 화면 경로를 변경한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { useCallback } from "react";
 import { useLocation, useNavigate } from "react-router";
 
@@ -24,6 +28,7 @@ export type Run = (
   options?: { refresh?: boolean; onError?: (message: string) => void },
 ) => Promise<boolean>;
 
+// use 커뮤니티 Action 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export function useCommunityAction(load: () => Promise<void>): Run {
   const { user } = useAuth();
   const { flash } = useFlash();

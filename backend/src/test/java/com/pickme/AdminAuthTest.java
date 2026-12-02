@@ -1,3 +1,5 @@
+// 관리자 인증 테스트 — 자동화 테스트로 입력과 실제 결과를 비교하여 회귀 오류를 발견한다.
+// MockMvc는 실제 외부 서버 없이 Spring MVC 요청 처리 경로를 검증한다.
 package com.pickme;
 import org.junit.jupiter.api.Test;
 import java.util.Map;

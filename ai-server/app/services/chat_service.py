@@ -1,3 +1,6 @@
+# 상담 서비스 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+# Gemini 호출을 공통 함수로 위임해 모델 호출 처리를 분리한다.
+# try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 """AI 상담(채팅) 로직. 기존 pickme-flask 의 services/chat_service.py 를 옮긴 것.
 
 규칙 기반 판별(위기/유해/잡담/선택지 추출)은 원본과 동일하고,
@@ -205,8 +208,10 @@ CATEGORY_KEYWORDS = (
 )
 
 
+# 상담 서비스 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class ChatService:
 
+    # 검증 input 처리 단위. 입력: text. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def validate_input(text):
         if not isinstance(text, str) or not text.strip():
@@ -217,6 +222,7 @@ class ChatService:
             return False, f"입력은 {MAX_INPUT_LENGTH}자 이내로 작성해 주세요."
         return True, ""
 
+    # 결과 처리 단위. 입력: reply, parsed_data, is_crisis. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _result(reply, parsed_data=None, is_crisis=False):
         return {
@@ -225,6 +231,7 @@ class ChatService:
             "is_crisis": is_crisis,
         }
 
+    # crisis 응답 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _crisis_response(cls):
         return cls._result(
@@ -235,6 +242,7 @@ class ChatService:
             is_crisis=True,
         )
 
+    # harmful 응답 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _harmful_response(cls):
         return cls._result(
@@ -242,6 +250,7 @@ class ChatService:
             "갈등을 안전하게 해결하거나 상황에 대처할 방법은 함께 찾아볼 수 있습니다."
         )
 
+    # general 상담 응답 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _general_chat_response(cls):
         return cls._result(
@@ -251,15 +260,18 @@ class ChatService:
             "비교하고 싶은 선택지를 알려주시면 함께 살펴볼게요."
         )
 
+    # 여부 확인 crisis 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _is_crisis(message):
         compact = re.sub(r"\s+", "", message).lower()
         return any(word in compact for word in CRISIS_KEYWORDS)
 
+    # 여부 확인 harmful 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _is_harmful(message):
         return bool(HARMFUL_RE.search(message))
 
+    # 존재 여부 확인 결정 intent 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _has_decision_intent(message):
         """선택/비교가 드러나는 의사결정 질문인지 판별."""
@@ -285,6 +297,7 @@ class ChatService:
             return False
         return False
 
+    # 여부 확인 general 상담 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _is_general_chat(message):
         compact = re.sub(r"\s+", "", message)
@@ -329,6 +342,7 @@ class ChatService:
 
         return False
 
+    # 여부 확인 결정 question 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _is_decision_question(cls, message):
         """잡담이 아니고, 선택지를 뽑을 수 있는 의사결정 질문인지."""
@@ -343,11 +357,13 @@ class ChatService:
                 return True
         return False
 
+    # short 처리 단위. 입력: text, limit. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _short(text, limit):
         text = " ".join(str(text).split())
         return text if len(text) <= limit else text[:limit].rstrip() + "..."
 
+    # 변환 action 처리 단위. 입력: phrase. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _to_action(cls, phrase):
         match = VERB_PATTERN.fullmatch(phrase.strip())
@@ -362,12 +378,14 @@ class ChatService:
 
         return f"{base} {do}", f"{base} {dont}"
 
+    # phrase 변환 선택지 처리 단위. 입력: phrase. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _phrase_to_option(cls, phrase):
         phrase = phrase.strip()
         action = cls._to_action(phrase)
         return action[0] if action else phrase
 
+    # extract options 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _extract_options(cls, message):
         """질문에서 두 선택지를 최대한 원문에 가깝게 추출. 실패 시 None."""
@@ -384,6 +402,7 @@ class ChatService:
             maxsplit=1,
         )[0].strip()
 
+        # clean opt 처리 단위. 입력: s. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
         def clean_opt(s):
             s = " ".join(str(s).split()).strip()
             s = re.sub(r"^(?:오늘|내일|이번|지금)\s+", "", s)
@@ -420,6 +439,7 @@ class ChatService:
                 return [a, b]
 
         # 4) ~할지 ~할지 / ~갈지 ~쉴지
+        # normalize choice 처리 단위. 입력: p. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
         def normalize_choice(p):
             p = p.strip()
             if p.endswith("을") or p.endswith("를"):
@@ -529,6 +549,7 @@ class ChatService:
         # 선택지를 안정적으로 뽑지 못하면 None (강제 가짜 옵션 생성 안 함)
         return None
 
+    # guess category 처리 단위. 입력: message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _guess_category(message):
         for category, keywords in CATEGORY_KEYWORDS:
@@ -536,6 +557,7 @@ class ChatService:
                 return category
         return "기타"
 
+    # 구성 parsed data 처리 단위. 입력: message, options. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _build_parsed_data(cls, message, options=None):
         opts = options if options is not None else cls._extract_options(message)
@@ -547,6 +569,7 @@ class ChatService:
             "options": opts[:4],
         }
 
+    # sanitize parsed data 처리 단위. 입력: parsed, message. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _sanitize_parsed_data(cls, parsed, message):
         if isinstance(parsed, dict):
@@ -581,6 +604,7 @@ class ChatService:
         rebuilt = cls._build_parsed_data(message)
         return rebuilt
 
+    # normalize tone 처리 단위. 입력: tone. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _normalize_tone(tone):
         aliases = {
@@ -591,6 +615,7 @@ class ChatService:
         value = aliases.get(value, value)
         return value if value in TONE_GUIDE else "empathy"
 
+    # 파싱 llm json 처리 단위. 입력: text. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _parse_llm_json(text):
         if not text:
@@ -617,12 +642,14 @@ class ChatService:
 
         return data
 
+    # flag 처리 단위. 입력: value. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @staticmethod
     def _flag(value):
         return value is True or (
             isinstance(value, str) and value.strip().lower() == "true"
         )
 
+    # call Gemini 처리 단위. 입력: message, tone. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _call_gemini(cls, message, tone):
         # 선택된 말투를 시스템 지침에 직접 포함해 일관성을 높입니다.
@@ -650,6 +677,7 @@ class ChatService:
 
         return cls._parse_llm_json(text)
 
+    # 조회 ai 응답 처리 단위. 입력: message, tone. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def get_ai_response(cls, message, tone="empathy"):
         message = str(message or "").strip()
@@ -694,6 +722,7 @@ class ChatService:
             logger.exception("Gemini 호출 실패. 스마트 폴백을 실행합니다.")
             return cls._get_smart_fallback(message, tone)
 
+    # 조회 smart fallback 처리 단위. 입력: message, tone. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @classmethod
     def _get_smart_fallback(cls, message, tone):
         if cls._is_crisis(message):

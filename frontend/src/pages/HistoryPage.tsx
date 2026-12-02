@@ -1,3 +1,9 @@
+// 고민 기록 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
+// useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
+// useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
+// flex-wrap은 공간 부족 시 요소를 다음 줄로 이동할 수 있게 한다.
+// 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { History, Info, Scale, Search, Star, X } from "lucide-react";
@@ -44,6 +50,7 @@ type HistoryPageResponse = {
   totalPages: number;
 };
 
+// 고민 기록 화면 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 export default function HistoryPage() {
   const { user, loading: authLoading } = useAuth();
 
@@ -79,6 +86,7 @@ export default function HistoryPage() {
   return <HistoryList key={user.id} />;
 }
 
+// 고민 기록 목록 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function HistoryList() {
   const { flash } = useFlash();
 
@@ -643,6 +651,7 @@ function HistoryList() {
   );
 }
 
+// 상세 Modal 함수: 관련 처리 흐름을 하나의 호출 단위로 분리한다.
 function DetailModal(props: {
   item: HistoryItem;
   onClose: () => void;

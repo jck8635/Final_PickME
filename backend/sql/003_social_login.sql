@@ -1,3 +1,4 @@
+-- 003 소셜 로그인 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 BEGIN;
 ALTER TABLE public."user" ADD COLUMN IF NOT EXISTS provider varchar(20);
 ALTER TABLE public."user" ADD COLUMN IF NOT EXISTS provider_id varchar(100);

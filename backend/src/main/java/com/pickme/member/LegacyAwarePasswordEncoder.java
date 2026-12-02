@@ -1,3 +1,6 @@
+// 이전 형식 호환 비밀번호 Encoder — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+// BCrypt는 솔트와 반복 연산을 사용해 비밀번호를 단방향 해시로 저장하는 데 쓰인다.
+// try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 package com.pickme.member;
 
 import java.nio.charset.StandardCharsets;
@@ -25,11 +28,13 @@ public class LegacyAwarePasswordEncoder implements PasswordEncoder {
     private final BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
 
     @Override
+    // 인코딩 처리 메서드. 선언된 매개변수: CharSequence rawPassword.
     public String encode(CharSequence rawPassword) {
         return bcrypt.encode(rawPassword);
     }
 
     @Override
+    // matches 처리 메서드. 선언된 매개변수: CharSequence rawPassword, String encodedPassword.
     public boolean matches(CharSequence rawPassword, String encodedPassword) {
         if (rawPassword == null || encodedPassword == null || encodedPassword.isEmpty()) {
             return false;

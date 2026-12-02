@@ -1,3 +1,4 @@
+// 커뮤니티 투표 — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
 package com.pickme.community;
 
 import java.time.Instant;
@@ -63,6 +64,7 @@ public class CommunityVote {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    // 커뮤니티 투표 처리 메서드. 선언된 매개변수: Post post, PostOption option, User user.
     public CommunityVote(Post post, PostOption option, User user) {
         this.post = post;
         this.option = option;

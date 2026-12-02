@@ -1,3 +1,4 @@
+// Ai 클라이언트 설정 — 프레임워크 구성과 객체 연결을 정의한다. 설정을 업무 코드와 분리하기 위한 구조다.
 package com.pickme.config;
 
 import java.net.http.HttpClient;

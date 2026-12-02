@@ -1,3 +1,5 @@
+# Gemini — 프로젝트 구성 또는 공통 기능을 담당하는 파일이다.
+# try/except 또는 try/catch는 실패 가능성이 있는 처리와 예외 대응을 분리한다.
 """Gemini 호출 공통부.
 
 - API 키/모델은 app.core.config 의 Settings(.env) 에서 읽습니다.
@@ -23,14 +25,17 @@ _client: genai.Client | None = None
 _client_key: str | None = None
 
 
+# Gemini Unavailable 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 class GeminiUnavailable(RuntimeError):
     """API 키가 없거나 Gemini 호출이 끝내 실패한 경우."""
 
 
+# 존재 여부 확인 api key 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def has_api_key() -> bool:
     return bool(get_settings().gemini_api_key.strip())
 
 
+# 조회 클라이언트 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def _get_client() -> genai.Client:
     global _client, _client_key
     settings = get_settings()
@@ -46,6 +51,7 @@ def _get_client() -> genai.Client:
     return _client
 
 
+# 생성 처리 단위. 입력: contents. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
 def generate(
     contents: str,
     *,
