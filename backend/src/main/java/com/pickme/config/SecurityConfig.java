@@ -83,7 +83,7 @@ public class SecurityConfig {
                                 "/api/chat",
                                 "/api/decisions/consult",
                                 "/api/decisions/restyle",
-                                "/api/decisions/questions")
+                                "/api/decisions/questions", "/api/decisions/predict-satisfaction")
                         .permitAll()
                         .requestMatchers(
                                 HttpMethod.GET,

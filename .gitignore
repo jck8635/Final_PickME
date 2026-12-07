@@ -57,3 +57,10 @@ playwright/.auth/
 .pytest_cache/
 .coverage
 htmlcov/
+
+
+# ML/DL experiment generated artifacts
+ai-server/experiments/satisfaction/results/mlp.pt
+ai-server/experiments/satisfaction/results/random_forest.joblib
+ai-server/experiments/satisfaction/results/synthetic_data.csv
+ai-server/experiments/satisfaction/results/mlp_weights.json

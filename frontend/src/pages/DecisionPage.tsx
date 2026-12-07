@@ -1,3 +1,4 @@
+import SatisfactionPrediction from "../components/SatisfactionPrediction";
 // 결정 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 // useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
 // useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
@@ -827,6 +828,7 @@ export default function DecisionPage() {
             )}
 
             <p style={{ whiteSpace: "pre-line" }}>{result}</p>
+            <SatisfactionPrediction key={JSON.stringify(options)} options={options.map(o => o.title.trim()).filter(Boolean)} />
 
             <p className="hint mt-3">
               {saved ? (
