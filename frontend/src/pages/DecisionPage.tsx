@@ -1,3 +1,4 @@
+import PageHeader from "../components/PageHeader";
 import SatisfactionPrediction from "../components/SatisfactionPrediction";
 // 결정 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 // useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
@@ -390,12 +391,8 @@ export default function DecisionPage() {
   }
 
   return (
-    <div className="container mt-4">
-      <h2>결정 도우미 (AI 상담)</h2>
-
-      <p className="text-muted">
-        지금 어떤 고민이 있으신가요? AI가 현명한 결정을 도와드립니다.
-      </p>
+    <div className="container mt-4 pickme-decision-page">
+      <PageHeader kind="decision" label="DECISION HELPER" title="결정 도우미 (AI 상담)" description="지금 어떤 고민이 있으신가요? AI가 현명한 결정을 도와드립니다." />
 
       {prefill.fromChat && (
         <div

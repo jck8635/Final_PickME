@@ -1,3 +1,4 @@
+import PageHeader from "../components/PageHeader";
 // 커뮤니티 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 // useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
 // useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
@@ -181,17 +182,11 @@ export default function CommunityPage() {
   return (
     <>
       <section className="community-page">
-        <div className="community-heading">
-          <div>
-            <p className="eyebrow">COMMUNITY · 나누는 고민, 넓어지는 선택</p>
-            <h1>함께 고르는 커뮤니티</h1>
-            <p>다른 이용자의 투표와 관점을 확인하고 함께 결정해보세요.</p>
-          </div>
-
-          <button type="button" onClick={openNewPost}>
+        <PageHeader kind="community" label="COMMUNITY" title="함께 고르는 커뮤니티" description="다른 이용자의 투표와 관점을 확인하고 함께 결정해보세요.">
+          <button type="button" className="pickme-header-button" onClick={openNewPost}>
             ＋ 고민 투표 올리기
           </button>
-        </div>
+        </PageHeader>
 
         <div className="community-tabs" aria-label="게시글 분류">
           {(
