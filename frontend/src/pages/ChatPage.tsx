@@ -1,3 +1,4 @@
+import PageHeader from "../components/PageHeader";
 // 상담 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 // useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
 // useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
@@ -269,19 +270,7 @@ export default function ChatPage() {
 
   return (
     <div className="chat-page">
-      <header className="chat-header">
-        <div className="chat-header-main">
-          <div className="chat-header-icon" aria-hidden="true">
-            ✦
-          </div>
-          <div className="chat-header-copy">
-            <h1 className="chat-header-title">AI 의사결정 상담소</h1>
-            <p className="chat-header-subtitle">
-              고민을 편하게 이야기해 주세요. 선택지를 함께 정리해 드릴게요.
-            </p>
-          </div>
-        </div>
-
+      <PageHeader kind="chat" label="AI CONSULTATION" title="AI 의사결정 상담소" description="고민을 편하게 이야기해 주세요. 선택지를 함께 정리해 드릴게요.">
         <div className="chat-header-actions">
           <label htmlFor="ai-tone" className="sr-only">
             상담 성향 선택
@@ -303,7 +292,7 @@ export default function ChatPage() {
             ↻ <span>초기화</span>
           </button>
         </div>
-      </header>
+      </PageHeader>
 
       <section className="chat-panel">
         <section className="decision-banner" hidden={!draft} aria-live="polite">

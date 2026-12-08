@@ -1,3 +1,4 @@
+import PageHeader from "../components/PageHeader";
 // My 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 // useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
 // 비동기 함수는 외부 요청 등의 완료를 기다리는 흐름을 표현한다.
@@ -60,15 +61,9 @@ export default function MyPage() {
 
   return (
     <div className="pm-page pm-mypage">
-      <div className="pm-section-heading">
-        <div>
-          <p className="pm-eyebrow">MY PICKME</p>
-          <h1>마이페이지</h1>
-        </div>
-        <Link className="pm-text-link" to="/">
-          홈으로 →
-        </Link>
-      </div>
+      <PageHeader kind="profile" label="MY PICKME" title="마이페이지" description="나의 프로필과 서비스 이용 정보를 관리하세요.">
+        <Link className="pm-text-link" to="/">홈으로 →</Link>
+      </PageHeader>
       <section className="pm-profile" aria-labelledby="profile-title">
         <div className="pm-avatar" aria-hidden="true">
           {user.nickname.slice(0, 1)}

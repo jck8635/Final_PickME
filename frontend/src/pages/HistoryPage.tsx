@@ -1,3 +1,4 @@
+import PageHeader from "../components/PageHeader";
 // 고민 기록 화면 — React 화면 컴포넌트로 사용자 입력과 화면 상태를 관리하고 필요한 API를 호출한다.
 // useState는 입력값과 화면 상태를 보존하며 상태 변경 시 React가 다시 렌더링한다.
 // useEffect는 렌더링 이후 외부 시스템과 상태를 동기화하는 데 사용한다.
@@ -58,7 +59,8 @@ export default function HistoryPage() {
 
   if (!user) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div className="pickme-history-page max-w-4xl mx-auto px-4 sm:px-6 py-10">
+        <PageHeader kind="history" label="DECISION HISTORY" title="나의 고민 기록" description="지금까지의 고민과 선택을 돌아보세요." />
         <div className="flex flex-col items-center justify-center p-12 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
           <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
             <History className="w-6 h-6" />
@@ -243,23 +245,8 @@ function HistoryList() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-2 text-blue-700 text-xs font-semibold mb-1">
-            <History className="w-4 h-4" />
-            <span>나의 고민 회고 및 보관함</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            나의 고민 기록
-          </h1>
-
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            지금까지의 고민과 선택을 돌아보세요.
-          </p>
-        </div>
-      </div>
+    <div className="pickme-history-page max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <PageHeader kind="history" label="DECISION HISTORY" title="나의 고민 기록" description="지금까지의 고민과 선택을 돌아보세요." />
 
       <button
         type="button"

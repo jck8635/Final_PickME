@@ -114,6 +114,6 @@ def agent_evaluate(req: AgentEvaluation):
                           options=[o.model_dump() for o in r.options], criteria=r.criteria,
                           user_profile=req.evidence.get("profile") if isinstance(req.evidence.get("profile"), dict) and "status" not in req.evidence["profile"] else None)
     try:
-        return DecisionResponse(result=evaluate(prompt, req.analysis, req.evidence))
+        return DecisionResponse(result=evaluate(prompt, req.analysis, req.evidence, request=r))
     except ConsultationError as error:
         raise HTTPException(status_code=503, detail=str(error)) from None
