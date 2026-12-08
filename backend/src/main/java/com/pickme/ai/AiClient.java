@@ -164,6 +164,13 @@ public class AiClient {
     }
 
     // 게시글 처리 메서드. 선언된 매개변수: String uri, Object body, Class<T> type.
+    public record SatisfactionPrediction(double score, String model,
+            @JsonProperty("synthetic_only") boolean syntheticOnly) {}
+
+    public SatisfactionPrediction predictSatisfaction(Map<String, Double> input) {
+        return post("/prediction/satisfaction", input, SatisfactionPrediction.class);
+    }
+
     private <T> T post(String uri, Object body, Class<T> type) {
         try {
             T result = aiRestClient.post()

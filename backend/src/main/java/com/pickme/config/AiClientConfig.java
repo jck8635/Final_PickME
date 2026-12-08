@@ -22,7 +22,7 @@ public class AiClientConfig {
                 .connectTimeout(Duration.ofSeconds(3))
                 .build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(httpClient);
-        factory.setReadTimeout(Duration.ofSeconds(90));
+        factory.setReadTimeout(Duration.ofSeconds(150));
         return builder.baseUrl(props.aiServerUrl()).requestFactory(factory).build();
     }
 }

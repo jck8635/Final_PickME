@@ -1,0 +1,7 @@
+[
+ {"id":"TC01","kind":"consult","request":{"title":"노트북 구매","content":"A 노트북 80만원, B 노트북 110만원, C 노트북 160만원 중 선택. A는 RAM 8GB, B와 C는 16GB. 예산 120만원, RAM 16GB 이상 필수.","options":[{"title":"A 노트북"},{"title":"B 노트북"},{"title":"C 노트북"}],"criteria":"가격 5, 성능 5"},"keywords":["110","120"]},
+ {"id":"TC02","kind":"consult","request":{"title":"국내 여행","content":"강릉과 부산 중 선택. 강릉은 교통비 5만원, 부산은 9만원. 교통비 한도 6만원이며 두 곳 모두 바다를 볼 수 있다.","options":[{"title":"강릉"},{"title":"부산"}]},"keywords":["강릉","부산"]},
+ {"id":"TC03","kind":"plan","request":{"title":"진로 선택","content":"개발 직무와 운영 직무 중 고민이다. 개인 취향과 과거 선택 기록을 참고하고 싶다.","options":[{"title":"개발 직무"},{"title":"운영 직무"}]},"keywords":[]},
+ {"id":"TC04","kind":"chat","request":{"content":"짬뽕 vs 짜장면, 매운 음식은 피하고 싶어."},"general":false,"options":["짬뽕","짜장면"],"keywords":["짬뽕","짜장면"]},
+ {"id":"TC05","kind":"chat","request":{"content":"뭘 선택해야 할지 모르겠어. 도와줘."},"general":true,"keywords":[]}
+]

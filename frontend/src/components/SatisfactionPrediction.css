@@ -1,0 +1,45 @@
+.sp-panel { padding: 20px; min-width: 0; }
+.sp-heading h3 { margin: 8px 0; }
+.sp-heading p,.sp-hint { font-size: .88rem; color: #475569; line-height: 1.6; }
+.sp-tag { display: inline-block; background: #e6f4f1; color: #11665f; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.sp-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.sp-secondary { border: 1px solid #b9cecc; border-radius: 8px; background: #fff; color: #17364d; padding: 8px 12px; cursor: pointer; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px; }
+.sp-option { min-width: 0; border: 1px solid #d5e2e2; border-radius: 12px; padding: 12px; background: #f8fbfb; }
+.sp-option legend { font-weight: 700; color: #17364d; overflow-wrap: anywhere; }
+.sp-field { margin: 10px 0; }
+.sp-field label { display: block; font-size: .85rem; margin-bottom: 5px; }
+.sp-input-row { display: grid; grid-template-columns: minmax(0,1fr) 64px; align-items: center; gap: 8px; }
+.sp-panel .sp-input-row input[type=range] { width: 100%; min-width: 0; padding: 0; accent-color: #168078; }
+.sp-panel .sp-input-row input[type=number] { width: 100%; min-width: 0; padding: 6px; text-align: center; }
+.sp-run { margin-top: 16px; }
+.sp-results { margin-top: 20px; border-top: 1px solid #d5e2e2; padding-top: 12px; }
+.sp-result { padding: 12px; margin: 8px 0; border: 1px solid #d5e2e2; border-radius: 10px; }
+.sp-best { border-color: #168078; background: #edf8f5; }
+.sp-result-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.sp-result-label strong { color: #17364d; white-space: nowrap; }
+.sp-result-label small { display: inline-block; color: #11665f; margin-left: 5px; }
+.sp-track { height: 12px; background: #dce5e8; border-radius: 8px; overflow: hidden; }
+.sp-track > div { height: 100%; background: #8198a6; border-radius: 8px; }
+.sp-best .sp-track > div { background: #168078; }
+@media(max-width:640px) { .sp-panel { padding: 12px; } .sp-grid { grid-template-columns: 1fr; } .sp-run { width: 100%; } }
+.sp-panel .sp-option {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 640px) {
+    .sp-panel .sp-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .sp-panel .sp-option {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+}

@@ -12,7 +12,7 @@ import logging
 
 from fastapi import FastAPI
 
-from app.routers import ai, embedding, health, history_rag
+from app.routers import ai, embedding, health, history_rag, satisfaction
 
 logging.basicConfig(level=logging.INFO)
 
@@ -25,3 +25,5 @@ app.include_router(ai.router)
 app.include_router(embedding.router)
 
 app.include_router(history_rag.router)
+
+app.include_router(satisfaction.router)

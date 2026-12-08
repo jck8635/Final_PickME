@@ -57,17 +57,28 @@ def generate(
     *,
     models: list[str] | None = None,
     config: types.GenerateContentConfig | None = None,
+    budget_s: float | None = None,
 ) -> str:
     """models 를 순서대로 시도해 첫 성공 응답의 text 를 돌려줍니다."""
+    deadline = time.monotonic() + budget_s if budget_s is not None else None
     client = _get_client()
     candidates = models or [get_settings().gemini_model]
     last_error: Exception | None = None
 
     for model in candidates:
         for attempt in range(len(RETRY_DELAYS_SEC) + 1):
+            if deadline is not None:
+                remaining = deadline - time.monotonic()
+                if remaining < 1:
+                    raise GeminiUnavailable("Gemini request budget exhausted") from last_error
+                call_config = (config or types.GenerateContentConfig()).model_copy(update={
+                    "http_options": types.HttpOptions(timeout=min(get_settings().gemini_timeout_ms, int(remaining * 1000)), retry_options=types.HttpRetryOptions(attempts=1))
+                })
+            else:
+                call_config = config
             try:
                 response = client.models.generate_content(
-                    model=model, contents=contents, config=config
+                    model=model, contents=contents, config=call_config
                 )
                 text = response.text or ""
                 if not text.strip():

@@ -1,0 +1,2 @@
+﻿"model","mode","scenario","kind","repeat","wall_s","total_s","load_s","tokens","tokens_s","system_ram_delta_mib","done_reason","complete","json_valid","korean_present","keyword_check","auto_pass"
+"gemma4:e2b","OFF","TC01","consult","1","100.701","100.6925089","62.914652","512","15.847","4760.36","length","False","","True","True","False"
