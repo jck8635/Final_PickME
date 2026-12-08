@@ -252,7 +252,7 @@ function HistoryList() {
         type="button"
         aria-expanded={showStats}
         onClick={() => setShowStats((v) => !v)}
-        className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+        className="inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 whitespace-nowrap text-sm px-4 py-2 gap-2 h-10 bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm"
       >
         {showStats ? "고민 통계 접기" : "나의 고민 통계 보기"}
       </button>
