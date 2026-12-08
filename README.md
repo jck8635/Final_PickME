@@ -7,7 +7,7 @@ PickME는 사용자가 고민을 정리하고, 여러 선택지를 비교하며,
 기존 Flask 단일 서버 프로젝트를 React, Spring Boot, FastAPI의 3개 서버 구조로 전환하고, JWT·Redis 인증, 소셜 로그인, 고민 기록 기반 유사도 검색 및 관리자 기능을 통합했습니다.
 
 **시연 영상**
-https://youtu.be/O2CkjRgPCB8
+https://youtu.be/7MjG4dRCr_Q
 
 ## 목차
 
