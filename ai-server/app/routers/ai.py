@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.schemas.ai import ChatRequest, ChatResponse, DecisionRequest, DecisionResponse
 from app.services.chat_service import ChatService
+from app.services.hybrid import consult_with_router
 from app.services.decision_service import (
     ConsultationError,
     build_prompt,
@@ -69,7 +70,7 @@ def consult(req: DecisionRequest) -> DecisionResponse:
         user_profile=req.user_profile.model_dump() if req.user_profile else None,
     )
     try:
-        return DecisionResponse(result=get_ai_consultation(prompt))
+        return DecisionResponse(result=consult_with_router(req, prompt))
     except ConsultationError as error:
         raise HTTPException(status_code=503, detail=str(error)) from None
 

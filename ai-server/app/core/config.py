@@ -19,6 +19,13 @@ class Settings(BaseSettings):
     # 결정 도우미: 가벼운 모델부터 순서대로 시도 (쉼표 구분)
     gemini_decision_models: str = "gemini-flash-lite-latest,gemini-flash-latest"
     gemini_timeout_ms: int = 20_000
+    # Opt-in; existing behavior remains the default.
+    local_llm_mode: str = "off"  # off / fallback / local
+    local_llm_url: str = "http://127.0.0.1:8765"
+    local_llm_token: str = ""
+    local_llm_timeout_s: float = 110.0
+    local_llm_cf_client_id: str = ""
+    local_llm_cf_client_secret: str = ""
 
     # 상담 models 처리 단위. 호출부와 구현을 분리해 재사용하거나 검증할 수 있다.
     @property

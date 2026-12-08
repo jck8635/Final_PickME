@@ -64,3 +64,21 @@ ai-server/experiments/satisfaction/results/mlp.pt
 ai-server/experiments/satisfaction/results/random_forest.joblib
 ai-server/experiments/satisfaction/results/synthetic_data.csv
 ai-server/experiments/satisfaction/results/mlp_weights.json
+
+
+ai-server/local_gateway/logs/
+hybrid_review.txt
+
+
+# Local LLM experiment raw data and environment metadata
+ai-server/experiments/llm/results/**
+!ai-server/experiments/llm/results/**/
+!ai-server/experiments/llm/results/**/metrics.csv
+!ai-server/experiments/llm/results/**/summary.csv
+!ai-server/experiments/llm/results/**/summary.json
+!ai-server/experiments/llm/results/**/*.png
+
+
+# Publish sanitized LLM metrics only
+ai-server/experiments/llm/results/**/metrics.csv
+!ai-server/experiments/llm/results/**/metrics_public.csv

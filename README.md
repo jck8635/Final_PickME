@@ -490,3 +490,86 @@ AI 관련 선택 테스트는 각 spec의 `E2E_AI` 조건을 확인합니다. �
 기존 병합 문서에는 구문 검사 성공 및 의존성 다운로드/실행 환경 문제로 전체 테스트를 완료하지 못한 기록이 있습니다. 사용자 로컬에서 Google 및 Kakao 로그인 성공을 확인했으며, Naver 로그인 및 전체 회귀 테스트 결과는 별도 확인이 필요합니다. 본 README 작성 과정에서는 빌드, Windows 배치 실행, 실제 DB 및 외부 API 테스트를 수행하지 않았습니다.
 
 개발 기간, 팀원별 역할 및 실제 배포 검증 결과는 확정된 자료에 맞춰 추가합니다.
+
+
+## Local LLM 및 Hybrid AI
+
+### 주요 기능
+
+- Gemini API 우선 사용 및 장애 발생 시 Local LLM Fallback
+- Ollama 기반 Gemma 4(gemma4:e2b) 모델 활용
+- Cloudflare Tunnel 기반 외부 연결
+- Cloudflare Access Service Token 및 Bearer Token 이중 인증
+- Cold Start 및 Warm Start 요청 제한 시간 분리
+- 동시 추론 요청 제한 및 HTTP 429 응답
+- 10분 유휴 후 모델 자동 해제
+- Windows 작업 스케줄러 기반 Gateway 자동 실행
+- Gateway 비정상 종료 감지 및 자동 복구
+- 로컬 LLM 전달 데이터 최소화
+
+### 환경변수
+
+| 환경변수 | 설명 |
+|---|---|
+| LOCAL_LLM_MODE | off / fallback / local |
+| LOCAL_LLM_URL | Gateway 주소 |
+| LOCAL_LLM_TOKEN | Gateway 인증 토큰 |
+| LOCAL_LLM_TIMEOUT_S | Gateway 요청 제한 시간 |
+| LOCAL_LLM_CF_CLIENT_ID | Cloudflare 서비스 인증 ID |
+| LOCAL_LLM_CF_CLIENT_SECRET | Cloudflare 서비스 인증 비밀값 |
+
+실제 인증 정보는 환경변수로 관리하며 GitHub에 포함하지 않는다.
+
+### 장애 대응 및 운영 설정
+
+| 항목 | 설정 |
+|---|---:|
+| Cold Start 읽기 제한 | 100초 |
+| Warm Start 읽기 제한 | 35초 |
+| AI Server Gateway 요청 제한 | 110초 |
+| Spring Boot AI Client 읽기 제한 | 150초 |
+| 모델 유휴 유지 시간 | 10분 |
+| Windows 로그인 후 실행 지연 | 30초 |
+| Gateway 재실행 대기 | 15초 |
+
+위 시간은 개별 요청 제한 설정이며 전체 요청의 절대 마감 시간을 보장하지 않는다.
+
+### LLM 비교 실험
+
+Gemma 2, Gemma 4, Qwen3 1.7B, Qwen3 4B 및 Gemini를 대상으로 응답 시간, 응답 완료 여부, 한국어 응답 여부 및 자동 검증 기준 충족 여부를 비교하였다.
+
+실험 코드: `ai-server/experiments/llm/`
+
+실험 의존성: `ai-server/requirements-llm.txt`
+
+원본 응답 및 환경정보는 보안을 위해 저장소에서 제외한다.
+
+### 최종 로컬 테스트 결과
+
+2026년 12월 8일 기준
+
+| 테스트 | 성공 | 실패 |
+|---|---:|---:|
+| Backend | 72 | 0 |
+| AI Server | 63 | 0 |
+| Playwright E2E | 41 | 0 |
+| LLM 장애 대응 실험 | 10 | 0 |
+| **합계** | **186** | **0** |
+
+각 테스트의 최종 성공 결과를 합산한 수치이며, 장애 대응 실험에는 모의 장애 테스트가 포함된다.
+
+추가 검증 결과:
+
+- Frontend Production Build 성공
+- Cloudflare 외부 Gateway HTTP 200
+- Gateway 강제 종료 후 자동 복구 성공
+- Windows 재부팅 및 로그인 후 자동 실행 성공
+- 재부팅 후 Cold Start 응답 시간 53.382초
+
+### 운영상 제약
+
+Local LLM Fallback은 소비/쇼핑, 음식/식사, 여행/여가 카테고리를 대상으로 적용한다. 지원 범위 밖의 요청 및 위험 키워드 감지 요청은 기존 Gemini 처리 경로를 사용한다.
+
+로컬 PC가 종료되거나 Gateway에 연결할 수 없는 경우 Local LLM Fallback을 사용할 수 없다. 현재 자동 실행 방식은 Windows 사용자 로그인이 필요하다.
+
+Gateway 관리 스크립트는 현재 개발 PC 경로를 기준으로 작성되었으므로 다른 환경에서는 경로 설정을 변경해야 한다.
